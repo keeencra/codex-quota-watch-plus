@@ -158,10 +158,11 @@ public struct NeedsYouSnapshot: Decodable, Equatable {
 
     public static func derived(tasks: [DashboardTask], approvalCount: Int?,
                                approvalEnabled: Bool?, connectionFailed: Bool) -> NeedsYouSnapshot {
+        let tasks = tasks.filter { !["finished", "interrupted", "untracked"].contains($0.status) }
         let approvals = approvalEnabled == false ? 0 : max(0, approvalCount ?? 0)
         let input = tasks.filter { $0.status == "needs_input" && !$0.stale }
         let attention = tasks.filter {
-            $0.stale || ["stalled", "interrupted"].contains($0.status)
+            $0.stale || $0.status == "stalled"
                 || ($0.status == "needs_approval" && approvals == 0)
         }
         let running = tasks.filter(\.isRunning)

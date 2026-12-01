@@ -91,3 +91,13 @@ def test_snapshot_is_private_and_atomic_json(tmp_path):
     assert json.loads(path.read_text()) == snapshot
     assert stat.S_IMODE(tmp_path.stat().st_mode) == 0o700
     assert stat.S_IMODE(path.stat().st_mode) == 0o600
+
+
+def test_terminal_tasks_never_need_attention_even_with_stale_flag():
+    snapshot = build_needs_you_snapshot([
+        task("cancelled", "interrupted"),
+        task("old-cancelled", "interrupted", stale=True),
+        task("done", "finished", stale=True),
+    ])
+    assert snapshot["state"] == STATE_IDLE
+    assert snapshot["items"] == []

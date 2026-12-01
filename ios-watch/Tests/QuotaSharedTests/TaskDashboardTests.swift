@@ -2,6 +2,13 @@ import XCTest
 @testable import QuotaShared
 
 final class TaskDashboardTests: XCTestCase {
+    func testInterruptedAndTerminalStaleTasksDoNotNeedAttention() {
+        let snapshot = NeedsYouSnapshot.derived(
+            tasks: [task("cancelled", "interrupted"), task("done", "finished", stale: true)],
+            approvalCount: 0, approvalEnabled: false, connectionFailed: false)
+        XCTAssertEqual(snapshot.state, .idle)
+        XCTAssertTrue(snapshot.items.isEmpty)
+    }
     func testCountsSeparateRunningWaitingAndStaleTasks() throws {
         let tasks = [
             task("a", "running"), task("b", "needs_approval"),

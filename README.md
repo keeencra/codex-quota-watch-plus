@@ -1,10 +1,10 @@
 <div align="center">
 
-> 稳定版 **v3.6.0**：新增“需要你”状态收件箱和三端状态灯。Mac、iPhone 与 Apple Watch 统一按待审批／待回复、异常、运行中、空闲四级排序，让你一眼判断何时需要回来处理。[功能说明](docs/needs-you-inbox.md) · [当前源码](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v3.6.0)
+> 稳定版 **v3.6.1**：修复历史任务残留误报，菜单栏状态点独立置于额度圆环左侧。Mac、iPhone 与 Apple Watch 统一按待审批／待回复、异常、运行中、空闲四级排序，让你一眼判断何时需要回来处理。[功能说明](docs/needs-you-inbox.md) · [当前源码](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v3.6.1)
 
 # 码伴 · CodeCompanion
 
-**项目版本 v3.6.0 · 小更新稳定版 · 第 25 次迭代** · [查看各版本变化](CHANGELOG.md#版本索引)
+**项目版本 v3.6.1 · Bug 修复稳定版 · 第 26 次迭代** · [查看各版本变化](CHANGELOG.md#版本索引)
 
 重大升级才升第一位；常规功能与局部改进升第二位，Bug 修复升第三位；日志、介绍与配图等文档修改不升版本。详见[版本规则](docs/versioning.md)。
 
@@ -42,13 +42,15 @@ Mac 服务仍需在线提供数据；外出使用需配置 HTTPS。独立品牌�
 | Antigravity（实验性） | CLI 模型额度、会话状态、手机／手表离线演示；真实接入待验收，无回复或审批回传 |
 | 接收任务提醒 | Bark 静音通知、完成提醒带任务名称；已归档历史和积压日志不触发“可能停滞”误报 |
 
-**最近更新：** v3.6.0 新增三端统一的“需要你”状态灯与优先任务收件箱；待审批和待回复显示红色，停滞与异常显示橙色，运行中显示蓝色，空闲显示绿色。Mac 菜单栏与面板、手机和手表使用同一优先级，审批详情和远程 Token 不进入 Mac 的只读状态快照。v3.5.1 修复手表重装、续签和重连后的缓存滞留；v3.5.0 系列完成纯 Codex 三端适配、四行表盘组件和 Antigravity 实验性只读状态。[完整变化与验证说明](CHANGELOG.md) · [当前稳定源码](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v3.6.0)
+**最近更新：** v3.6.1 修复已结束或中断任务残留在收件箱的问题，菜单栏状态点与额度圆环分开显示。v3.6.0 新增三端统一的“需要你”状态灯与优先任务收件箱；待审批和待回复显示红色，停滞与异常显示橙色，运行中显示蓝色，空闲显示绿色。Mac 菜单栏与面板、手机和手表使用同一优先级，审批详情和远程 Token 不进入 Mac 的只读状态快照。v3.5.1 修复手表重装、续签和重连后的缓存滞留；v3.5.0 系列完成纯 Codex 三端适配、四行表盘组件和 Antigravity 实验性只读状态。[完整变化与验证说明](CHANGELOG.md) · [当前稳定源码](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v3.6.1)
 
 ## 三端状态灯：先看是否需要你
 
 ![v3.6.0 三端状态灯与需要你收件箱功能示意图，虚构数据，非实机截图](docs/assets/v3.6.0-needs-you.svg)
 
-Mac 菜单栏在额度圆环右上角显示状态点，展开面板可直接看到最多三项待处理任务；iPhone 与 Apple Watch 首页显示相同状态卡，并可进入按优先级排列的收件箱。连接失败会进入橙色“需要查看”，不会把未知状态误报为空闲。上图为功能示意图，数据虚构，不代表真实任务或设备截图。[优先级、数据路径与隐私边界](docs/needs-you-inbox.md)
+Mac 菜单栏在额度圆环左侧独立显示状态点，展开面板可直接看到最多三项待处理任务；iPhone 与 Apple Watch 首页显示相同状态卡，并可进入按优先级排列的收件箱。连接失败会进入橙色“需要查看”，不会把未知状态误报为空闲。上图为 v3.6.0 功能示意图，菜单栏新位置见下图，数据虚构，不代表真实任务或设备截图。[优先级、数据路径与隐私边界](docs/needs-you-inbox.md)
+
+![v3.6.1 菜单栏状态点修复，虚构数据 AppKit 渲染](docs/assets/v3.6.1-menubar-status-preview.png)
 
 ## 只用 Codex 也可以：三端自动适配
 

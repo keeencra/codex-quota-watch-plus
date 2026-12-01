@@ -329,9 +329,10 @@ private enum UsageColors {
 private enum MenuBarQuotaGlyph {
     static func image(short: Int?, total: Int?, statusColor: NSColor? = nil) -> NSImage {
         let remaining = [short, total].compactMap { $0 }.min()
-        return NSImage(size: NSSize(width: 16, height: 18), flipped: false) { _ in
-            let center = NSPoint(x: 8, y: 9)
-            let track = NSBezierPath(ovalIn: NSRect(x: 2, y: 3, width: 12, height: 12))
+        let ringOffset: CGFloat = statusColor == nil ? 0 : 10
+        return NSImage(size: NSSize(width: 16 + ringOffset, height: 18), flipped: false) { _ in
+            let center = NSPoint(x: 8 + ringOffset, y: 9)
+            let track = NSBezierPath(ovalIn: NSRect(x: 2 + ringOffset, y: 3, width: 12, height: 12))
             track.lineWidth = 1.6
             NSColor.labelColor.withAlphaComponent(0.22).setStroke()
             track.stroke()
@@ -345,12 +346,12 @@ private enum MenuBarQuotaGlyph {
                 arc.stroke()
             }
             NSColor.labelColor.withAlphaComponent(0.8).setFill()
-            NSBezierPath(ovalIn: NSRect(x: 6.5, y: 7.5, width: 3, height: 3)).fill()
+            NSBezierPath(ovalIn: NSRect(x: 6.5 + ringOffset, y: 7.5, width: 3, height: 3)).fill()
             if let statusColor {
-                NSColor.windowBackgroundColor.withAlphaComponent(0.92).setFill()
-                NSBezierPath(ovalIn: NSRect(x: 10.5, y: 11.5, width: 5.5, height: 5.5)).fill()
+                // Keep status separate from quota: a 5 pt dot, vertically centered,
+                // with about 5 pt of clear space before the ring's outer stroke.
                 statusColor.setFill()
-                NSBezierPath(ovalIn: NSRect(x: 11.5, y: 12.5, width: 3.5, height: 3.5)).fill()
+                NSBezierPath(ovalIn: NSRect(x: 1, y: 6.5, width: 5, height: 5)).fill()
             }
             return true
         }

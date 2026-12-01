@@ -129,7 +129,18 @@ class TaskEventStore:
             elif status == 'running':
                 db.execute("UPDATE outbox SET expired=1 WHERE turn_id=? AND status IN ('needs_input','stalled') AND delivered_at IS NULL", (key,))
             db.execute('DELETE FROM outbox WHERE created < ?', (now - 7 * 86400,))
-            db.execute("DELETE FROM turns WHERE status IN ('finished','interrupted') AND id NOT IN (SELECT id FROM turns ORDER BY updated_at DESC LIMIT 100)")
+            # Keep the latest state of every session, including terminal states.
+            # Dropping only old terminal rows resurrects an older running turn.
+            db.execute("""DELETE FROM turns WHERE id NOT IN (
+                SELECT id FROM turns ORDER BY updated_at DESC LIMIT 100
+            ) AND id IN (
+                SELECT old.id FROM turns old
+                JOIN task_progress op ON op.id=old.id
+                WHERE EXISTS (
+                    SELECT 1 FROM turns newer JOIN task_progress np ON np.id=newer.id
+                    WHERE np.session=op.session AND newer.started_at>old.started_at
+                )
+            )""")
             db.execute('DELETE FROM task_progress WHERE id NOT IN (SELECT id FROM turns)')
         return True
 

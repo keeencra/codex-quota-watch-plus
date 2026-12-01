@@ -58,7 +58,8 @@ def _approval_item(approval):
 def build_needs_you_snapshot(tasks, approvals=(), *, now=None):
     """Return a deterministic, privacy-bounded summary for all clients."""
     now = time.time() if now is None else now
-    tasks = list(tasks or [])
+    tasks = [task for task in (tasks or [])
+             if task.get("status") not in ("finished", "interrupted", "untracked")]
     approvals = list(approvals or [])
 
     approval_items = sorted(
@@ -73,7 +74,7 @@ def build_needs_you_snapshot(tasks, approvals=(), *, now=None):
     attention_tasks = [
         task for task in tasks
         if task.get("stale")
-        or task.get("status") in ("stalled", "interrupted")
+        or task.get("status") in ("stalled",)
         or (task.get("status") == "needs_approval" and not approvals)
     ]
     running_tasks = [

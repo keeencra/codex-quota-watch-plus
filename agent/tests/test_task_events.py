@@ -304,3 +304,18 @@ def test_observer_without_source_clock_is_history_only_but_hooks_remain_live(sto
     store.record(payload)
     with store.connection() as db:
         assert db.execute('SELECT COUNT(*) FROM outbox').fetchone()[0] == 1
+
+
+def test_retention_preserves_terminal_state_instead_of_resurrecting_old_run(store, tmp_path):
+    from codex_watch_agent.task_dashboard import task_dashboard
+    store.record(event('Activity'), occurred_at=100)
+    ended = event('Stop', source='observer'); ended['turn_id'] = 'new-turn'
+    store.record(ended, occurred_at=200)
+    for i in range(105):
+        payload = event('Stop', source='observer')
+        payload['session_id'] = f'other-{i}'
+        store.record(payload, occurred_at=300+i)
+    tasks = task_dashboard(store, codex_home=tmp_path / 'empty', now=500)['tasks']
+    assert next(t for t in tasks if t['id'] == 'session')['status'] == 'finished'
+    with store.connection() as db:
+        assert db.execute("SELECT COUNT(*) FROM turns WHERE status='running'").fetchone()[0] == 0
