@@ -2,6 +2,40 @@ import XCTest
 @testable import QuotaShared
 
 final class TaskDashboardTests: XCTestCase {
+    func testReceiptDoesNotConfuseQueueAcceptanceWithReply() throws {
+        func receipt(_ status: String, _ ids: String = "") throws -> ConversationReceipt {
+            let json = "{\"request_id\":\"request\",\"thread_id\":\"thread\",\"status\":\"" + status + "\"" + ids + "}"
+            return try JSONDecoder().decode(ConversationReceipt.self, from: Data(json.utf8))
+        }
+        XCTAssertFalse(try receipt("queued").hasReply)
+        XCTAssertFalse(try receipt("delivered").hasReply)
+        XCTAssertFalse(try receipt("replied").hasReply)
+        XCTAssertTrue(try receipt("replied", ",\"turn_id\":\"turn\",\"reply_id\":\"turn:reply\"").hasReply)
+        let replied = try receipt("replied", ",\"turn_id\":\"turn\",\"reply_id\":\"reply\"")
+        XCTAssertFalse(try receipt("queued").canReplace(replied, pendingID: "request"))
+        XCTAssertFalse(replied.canReplace(nil, pendingID: "another-request"))
+        XCTAssertFalse(replied.canReplace(nil, pendingID: nil))
+        XCTAssertTrue(replied.canReplace(try receipt("queued"), pendingID: "request"))
+        XCTAssertEqual(try receipt("queued").label, "已排队，等待桌面处理")
+    }
+
+    func testConversationEndpointRejectsPathInjectionAndNonHTTPS() {
+        let path = "/tasks/00000000-0000-0000-0000-000000000001/replies"
+        XCTAssertNotNil(ApprovalClient.endpoint(base: "https://example.com", path: path))
+        XCTAssertNil(ApprovalClient.endpoint(base: "http://example.com", path: path))
+        for invalid in ["/tasks/../replies", path + "/send", path + "?other=1", "/tasks/arbitrary/replies"] {
+            XCTAssertNil(ApprovalClient.endpoint(base: "https://example.com", path: invalid))
+        }
+    }
+    func testConversationReplyPayloadAndPhaseLabels() throws {
+        let json = #"{"thread_id":"demo","replies":[{"id":"turn:item","text":"测试回复","phase":"commentary","truncated":false}],"limited":true,"can_send":false}"#
+        let result = try JSONDecoder().decode(ConversationReplies.self, from: Data(json.utf8))
+        XCTAssertEqual(result.threadID, "demo")
+        XCTAssertEqual(result.replies.first?.label, "进展")
+        XCTAssertEqual(result.replies.first?.text, "测试回复")
+        XCTAssertTrue(result.limited)
+    }
+
     func testInterruptedAndTerminalStaleTasksDoNotNeedAttention() {
         let snapshot = NeedsYouSnapshot.derived(
             tasks: [task("cancelled", "interrupted"), task("done", "finished", stale: true)],

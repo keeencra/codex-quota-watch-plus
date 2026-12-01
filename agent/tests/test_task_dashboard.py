@@ -271,3 +271,17 @@ def test_sqlite_section_membership_and_pins_keep_tasks_unique(tmp_path):
     data = task_dashboard(TaskEventStore(tmp_path/'events'), codex_home=tmp_path)
     assert [s['id'] for s in data['sections']] == ['pinned','custom']
     assert [i['id'] for i in data['sections'][1]['items']] == ['b','a']
+
+
+def test_internal_sessions_excluded_even_if_named_but_untitled_chat_kept(tmp_path):
+    import sqlite3
+    from codex_watch_agent.codex_catalog import read_catalog
+
+    with sqlite3.connect(tmp_path / 'state_5.sqlite') as db:
+        db.execute('CREATE TABLE threads (id TEXT, source TEXT, title TEXT)')
+        db.executemany('INSERT INTO threads VALUES (?,?,?)', [
+            ('mine', 'vscode', ''), ('cli', 'cli', 'Mine'),
+            ('worker', '{"subagent":{"thread_spawn":{}}}', ''),
+            ('guardian', '{"subagent":{"other":"guardian"}}', 'Internal'),
+            ('job', 'exec', 'Job')])
+    assert set(read_catalog(tmp_path)) == {'mine', 'cli'}

@@ -67,6 +67,75 @@ def tasks():
     return dashboard
 
 
+@app.get('/tasks/{thread_id}/replies', dependencies=[Depends(require_token)])
+async def task_replies(thread_id: str, request: Request):
+    from .conversation import read_replies, ConversationMissing, ConversationUnavailable
+    if request.headers.get('origin'):
+        raise HTTPException(status_code=403, detail='Native client required')
+    try:
+        return await read_replies(thread_id)
+    except ConversationMissing:
+        raise HTTPException(status_code=404, detail='Chat unavailable') from None
+    except ConversationUnavailable:
+        raise HTTPException(status_code=503, detail='Chat replies unavailable') from None
+
+
+@app.get('/tasks/{thread_id}/turns/{turn_id}/review', dependencies=[Depends(require_token)])
+async def turn_review(thread_id: str, turn_id: str, request: Request):
+    from .turn_review import read_review
+    from .conversation import ConversationMissing, ConversationUnavailable
+    if request.headers.get('origin'):
+        raise HTTPException(status_code=403, detail='Native client required')
+    try:
+        return await read_review(thread_id, turn_id)
+    except ConversationMissing:
+        raise HTTPException(status_code=404, detail='Turn unavailable') from None
+    except ConversationUnavailable:
+        raise HTTPException(status_code=503, detail='Review unavailable') from None
+
+
+@app.post('/tasks/{thread_id}/messages', dependencies=[Depends(require_token)])
+async def send_task_message(thread_id: str, request: Request):
+    from .conversation import ConversationMissing, ConversationUnavailable
+    from .conversation_send import submit_message, MessageConflict, InvalidMessage
+    if request.headers.get('origin'):
+        raise HTTPException(status_code=403, detail='Native client required')
+    body = bytearray()
+    async for chunk in request.stream():
+        body.extend(chunk)
+        if len(body) > 16000:
+            raise HTTPException(status_code=413, detail='Message too large')
+    try:
+        payload = json.loads(body)
+        if not isinstance(payload, dict) or set(payload) != {'request_id', 'text'}:
+            raise InvalidMessage()
+        return await submit_message(thread_id, payload['request_id'], payload['text'])
+    except (ValueError, InvalidMessage):
+        raise HTTPException(status_code=400, detail='Invalid message') from None
+    except MessageConflict:
+        raise HTTPException(status_code=409, detail='Request identifier already used') from None
+    except ConversationMissing:
+        raise HTTPException(status_code=404, detail='Chat unavailable') from None
+    except ConversationUnavailable:
+        raise HTTPException(status_code=503, detail='Desktop conversation unavailable') from None
+
+
+@app.get('/tasks/{thread_id}/messages/{request_id}', dependencies=[Depends(require_token)])
+async def task_message_status(thread_id: str, request_id: str, request: Request):
+    from .conversation import ConversationMissing, ConversationUnavailable
+    from .conversation_send import message_status, InvalidMessage
+    if request.headers.get('origin'):
+        raise HTTPException(status_code=403, detail='Native client required')
+    try:
+        return await message_status(thread_id, request_id)
+    except InvalidMessage:
+        raise HTTPException(status_code=400, detail='Invalid request identifier') from None
+    except ConversationMissing:
+        raise HTTPException(status_code=404, detail='Receipt unavailable') from None
+    except ConversationUnavailable:
+        raise HTTPException(status_code=503, detail='Desktop conversation unavailable') from None
+
+
 @app.get('/approvals/{request_id}', dependencies=[Depends(require_token)])
 def approval_status(request_id: str):
     try:

@@ -105,11 +105,48 @@ private final class ApprovalNoRedirect: NSObject, URLSessionTaskDelegate {
 }
 
 public enum ApprovalClient {
+    private static func isConversationPath(_ path: String) -> Bool {
+        path.range(of: "^/tasks/[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}/(replies|messages(/[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})?)$", options: .regularExpression) != nil
+    }
+    private static func isReviewPath(_ path: String) -> Bool {
+        let parts = path.components(separatedBy: "/")
+        return parts.count == 6 && parts[0].isEmpty && parts[1] == "tasks" && UUID(uuidString: parts[2]) != nil && parts[3] == "turns" && UUID(uuidString: parts[4]) != nil && parts[5] == "review"
+    }
+
+    static func review(base: String, token: String, id: String, turn: String) async throws -> TurnReview {
+        let path = "/tasks/" + id + "/turns/" + turn + "/review"
+        guard isReviewPath(path) else { throw UsageClientError.invalidURL }
+        let result = try JSONDecoder().decode(TurnReview.self, from: await send(base: base, token: token, path: path))
+        guard result.threadID == id, result.turnID == turn else { throw UsageClientError.badResponse(409) }
+        return result
+    }
+    public static func replies(base: String, token: String, id: String) async throws -> ConversationReplies {
+        let path = "/tasks/" + id + "/replies"
+        guard isConversationPath(path) else { throw UsageClientError.invalidURL }
+        let result = try JSONDecoder().decode(ConversationReplies.self, from: await send(base: base, token: token, path: path))
+        guard result.threadID == id else { throw UsageClientError.badResponse(409) }
+        return result
+    }
+
+    public static func sendMessage(base: String, token: String, id: String, requestID: String, text: String) async throws -> ConversationReceipt {
+        let path = "/tasks/" + id + "/messages"
+        guard isConversationPath(path), UUID(uuidString: requestID) != nil else { throw UsageClientError.invalidURL }
+        let result = try JSONDecoder().decode(ConversationReceipt.self, from: await send(base: base, token: token, path: path, body: ["request_id": requestID, "text": text]))
+        guard result.threadID == id, result.requestID == requestID else { throw UsageClientError.badResponse(409) }
+        return result
+    }
+    public static func messageStatus(base: String, token: String, id: String, requestID: String) async throws -> ConversationReceipt {
+        let path = "/tasks/" + id + "/messages/" + requestID
+        guard isConversationPath(path) else { throw UsageClientError.invalidURL }
+        let result = try JSONDecoder().decode(ConversationReceipt.self, from: await send(base: base, token: token, path: path))
+        guard result.threadID == id, result.requestID == requestID else { throw UsageClientError.badResponse(409) }
+        return result
+    }
     public static func endpoint(base: String, path: String) -> URL? {
         guard var parts = URLComponents(string: base.trimmingCharacters(in: .whitespacesAndNewlines)),
               parts.scheme == "https", let host = parts.host, !host.isEmpty,
               parts.user == nil, parts.password == nil,
-              (path.hasPrefix("/approvals") || path == "/tasks" || path == "/antigravity") else { return nil }
+              (path.hasPrefix("/approvals") || path == "/tasks" || isConversationPath(path) || isReviewPath(path) || path == "/antigravity") else { return nil }
         parts.path = path
         parts.query = nil
         parts.fragment = nil

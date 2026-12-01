@@ -38,7 +38,11 @@ def read_catalog(home):
             columns = {r['name'] for r in db.execute('PRAGMA table_info(threads)')}
             fields = [c for c in ('id', 'name', 'title', 'cwd', 'project_id', 'archived', 'created_at', 'updated_at', 'thread_section_id', 'section_position', 'is_pinned') if c in columns]
             if 'id' in fields:
-                threads.update({r['id']: dict(r) for r in db.execute('SELECT ' + ','.join(fields) + ' FROM threads')})
+                # Desktop task lists omit internal execution and delegated sessions.
+                query = 'SELECT ' + ','.join(fields) + ' FROM threads'
+                if 'source' in columns:
+                    query += " WHERE COALESCE(source, '') NOT IN ('exec', 'subagent') AND NOT (CASE WHEN json_valid(source) THEN json_type(source, '$.subagent') IS NOT NULL ELSE 0 END)"
+                threads.update({r['id']: dict(r) for r in db.execute(query)})
                 threads.available = True
             try:
                 for row in db.execute('SELECT id,name,position FROM projects ORDER BY position'):

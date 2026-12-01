@@ -702,6 +702,13 @@ public struct TaskProgressView: View {
                     NavigationLink("查看待审批", destination: ApprovalInboxView(base: base, token: token))
                         .foregroundStyle(.orange)
                 }
+                #if os(iOS)
+                NavigationLink {
+                    ConversationView(id: task.id, title: task.displayTitle, base: base, token: token)
+                } label: {
+                    Label("回复与续聊", systemImage: "text.bubble")
+                }
+                #endif
                 Section("最近事件") {
                     if task.recent.isEmpty { Text("等待下一次任务活动").foregroundStyle(.secondary) }
                     ForEach(Array(task.recent.enumerated()), id: \.offset) { _, event in
@@ -721,6 +728,8 @@ public struct TaskProgressView: View {
         .watchReturnButton()
     }
 }
+
+
 #endif
 
 public enum TaskTime {
