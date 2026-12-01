@@ -59,7 +59,7 @@ public struct DashboardSectionItem: Decodable {
     public let id: String
 }
 
-public enum NeedsYouState: String, Decodable, Equatable {
+public enum NeedsYouState: String, Codable, Hashable {
     case needsYou = "needs_you"
     case attention
     case running
@@ -739,11 +739,15 @@ public enum TaskTime {
         return formatter.string(from: Date())
     }
 
-    public static func label(_ raw: String) -> String {
+    static func date(_ raw: String) -> Date? {
         let parser = ISO8601DateFormatter()
         parser.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         var date = parser.date(from: raw)
         if date == nil { parser.formatOptions = [.withInternetDateTime]; date = parser.date(from: raw) }
-        return date?.formatted(date: .abbreviated, time: .shortened) ?? "时间未知"
+        return date
+    }
+
+    public static func label(_ raw: String) -> String {
+        date(raw)?.formatted(date: .abbreviated, time: .shortened) ?? "时间未知"
     }
 }

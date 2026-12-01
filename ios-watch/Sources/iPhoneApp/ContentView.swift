@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import ActivityKit
 
 struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
@@ -11,6 +12,7 @@ struct ContentView: View {
     private var autoRefreshEnabled: Bool = true
 
     @State private var snapshot: WatchSnapshot = SharedUsageStore.shared.load()
+    @AppStorage(TaskStatusActivity.preference) private var liveStatusEnabled = false
     @State private var isLoading = false
     @State private var statusText = "Ready"
     @State private var errorText: String?
@@ -114,6 +116,14 @@ struct ContentView: View {
                 }
 
                 Section("任务提醒") {
+                    Toggle("锁屏与灵动岛显示任务状态", isOn: $liveStatusEnabled)
+                    if liveStatusEnabled {
+                        if !ActivityAuthorizationInfo().areActivitiesEnabled {
+                            Text("请在系统设置中允许码伴使用实时活动。").font(.caption)
+                        }
+                        Text("显示状态、数量和最近同步时间。锁屏后由系统安排刷新；数据过期后，系统刷新卡片时显示“等待同步”。")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
                     DisclosureGroup("通知设置与状态") {
                     if let config = snapshot.notifications, config.enabled {
                         Label(config.provider == "bark" ? "Bark 推送已启用" : "ntfy 推送已启用", systemImage: "bell.badge")
@@ -218,10 +228,14 @@ struct ContentView: View {
                     await tasks
                 } }
             }
-            .task(id: macURL + tokenInput + String(describing: scenePhase)) {
+            .task(id: macURL + tokenInput + String(describing: scenePhase) + String(liveStatusEnabled)) {
                 guard scenePhase == .active else { return }
+                await TaskStatusActivity.reconcile(nil, allowStart: false)
                 while !Task.isCancelled {
                     await dashboard.refresh(base: macURL, token: tokenInput)
+                    if !Task.isCancelled, liveStatusEnabled, dashboard.taskError == nil {
+                        await TaskStatusActivity.reconcile(dashboard.snapshot?.needsYou, allowStart: true)
+                    }
                     do { try await Task.sleep(nanoseconds: 10_000_000_000) } catch { return }
                 }
             }

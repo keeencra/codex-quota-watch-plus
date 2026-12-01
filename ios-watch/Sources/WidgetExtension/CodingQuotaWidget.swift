@@ -1,3 +1,4 @@
+import ActivityKit
 import SwiftUI
 import WidgetKit
 import AppIntents
@@ -72,6 +73,7 @@ struct CodingQuotaWidget: Widget {
 struct CodingQuotaWidgetMain: WidgetBundle {
     var body: some Widget {
         CodingQuotaWidget()
+        TaskStatusActivityWidget()
     }
 }
 
@@ -104,4 +106,51 @@ private func overviewSnapshot(_ entry: CodingQuotaWidgetEntry) -> WidgetSnapshot
         codexError: entry.refreshFailed ? "刷新失败" : source.codex.error,
         balanceError: !source.showsDeepSeek ? "未配置 API Key" : (source.deepseek?.status == "ok" ? nil : (source.deepseek?.error ?? "余额查询失败")),
         resetCredits: source.resetCredits.map { .init(availableCount: $0.availableCount, expirations: $0.expirations.map { Date(timeIntervalSince1970: $0) }) })
+}
+
+private struct TaskStatusActivityWidget: Widget {
+    private func symbol(_ context: ActivityViewContext<TaskActivityAttributes>) -> String {
+        if context.isStale { return "clock" }
+        switch context.state.state {
+        case .needsYou: return "hand.raised.fill"
+        case .attention: return "exclamationmark.circle.fill"
+        case .running: return "play.fill"
+        case .idle: return "checkmark"
+        }
+    }
+
+    private func title(_ context: ActivityViewContext<TaskActivityAttributes>) -> String {
+        context.isStale ? "等待同步" : "\(context.state.count) 项\(context.state.label)"
+    }
+
+    private func status(_ context: ActivityViewContext<TaskActivityAttributes>) -> some View {
+        VStack(alignment: .trailing, spacing: 2) {
+            Text(title(context)).monospacedDigit()
+            if let date = context.state.sampledAt {
+                Text("最近同步 " + date.formatted(date: .omitted, time: .shortened))
+                    .font(.caption2).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    var body: some WidgetConfiguration {
+        ActivityConfiguration(for: TaskActivityAttributes.self) { context in
+            HStack {
+                Label("码伴", systemImage: symbol(context)).font(.headline)
+                Spacer()
+                status(context)
+            }.padding()
+        } dynamicIsland: { context in
+            DynamicIsland {
+                DynamicIslandExpandedRegion(.leading) { Label("码伴", systemImage: symbol(context)) }
+                DynamicIslandExpandedRegion(.bottom) { status(context) }
+            } compactLeading: {
+                Image(systemName: symbol(context)).accessibilityLabel(title(context))
+            } compactTrailing: {
+                Text(context.isStale ? "—" : String(context.state.count)).monospacedDigit()
+            } minimal: {
+                Image(systemName: symbol(context)).accessibilityLabel(title(context))
+            }
+        }
+    }
 }

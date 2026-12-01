@@ -43,10 +43,12 @@ CC3110000000000000000003 = {isa = PBXBuildFile; fileRef = CC31000000000000000000
 		A00100000000000000000029 /* iPhoneApp/WatchTokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00200000000000000000018 /* iPhoneApp/WatchTokenStore.swift */; };
 		A00100000000000000000030 /* Shared/TaskDashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00200000000000000000030; };
 		C00100000000000000000030 /* Shared/Conversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00200000000000000000030; };
+		DA0100000000000000000030 /* Shared/TaskActivityState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA0200000000000000000030; };
 		A00100000000000000000031 /* Shared/TaskDashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00200000000000000000030; };
 		C00100000000000000000031 /* Shared/Conversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00200000000000000000030; };
 		A00100000000000000000032 /* Shared/TaskDashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00200000000000000000030; };
 		C00100000000000000000032 /* Shared/Conversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00200000000000000000030; };
+		DA0100000000000000000032 /* Shared/TaskActivityState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA0200000000000000000030; };
 C0DE0000000000000000000A = {isa = PBXBuildFile; fileRef = A00200000000000000000001; };
 C0DE0000000000000000000B = {isa = PBXBuildFile; fileRef = A00200000000000000000002; };
 C0DE0000000000000000000C = {isa = PBXBuildFile; fileRef = A00200000000000000000030; };
@@ -138,6 +140,7 @@ CC3100000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourceco
 		A00200000000000000000028 /* CodingQuotaWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CodingQuotaWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A00200000000000000000030 /* Shared/TaskDashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/TaskDashboard.swift; sourceTree = "<group>"; };
 		C00200000000000000000030 /* Shared/Conversation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/Conversation.swift; sourceTree = "<group>"; };
+		DA0200000000000000000030 /* Shared/TaskActivityState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/TaskActivityState.swift; sourceTree = "<group>"; };
 C0DE00000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/WatchWidget/QuotaComplication.swift; sourceTree = SOURCE_ROOT; };
 C0DE00000000000000000002 = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = QuotaWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -198,6 +201,7 @@ C0DE00000000000000000002,
 				A00200000000000000000002 /* Shared/UsageClient.swift */,
 				A00200000000000000000030 /* Shared/TaskDashboard.swift */,
 				C00200000000000000000030 /* Shared/Conversation.swift */,
+				DA0200000000000000000030 /* Shared/TaskActivityState.swift */,
 			);
 			name = Shared;
 			sourceTree = "<group>";
@@ -424,6 +428,7 @@ C0DE0000000000000000001E,
 				A00100000000000000000002 /* Shared/UsageClient.swift in Sources */,
 				A00100000000000000000030 /* Shared/TaskDashboard.swift in Sources */,
 				C00100000000000000000030 /* Shared/Conversation.swift in Sources */,
+				DA0100000000000000000030 /* Shared/TaskActivityState.swift in Sources */,
 				A00100000000000000000003 /* iPhoneApp/QuotaPhoneApp.swift in Sources */,
 				A00100000000000000000004 /* iPhoneApp/ContentView.swift in Sources */,
 				A00100000000000000000005 /* iPhoneApp/PhoneConnectivity.swift in Sources */,
@@ -459,6 +464,7 @@ CC3110000000000000000003,
 				A00100000000000000000028 /* Shared/UsageClient.swift in Sources */,
 				A00100000000000000000032 /* Shared/TaskDashboard.swift in Sources */,
 				C00100000000000000000032 /* Shared/Conversation.swift in Sources */,
+				DA0100000000000000000032 /* Shared/TaskActivityState.swift in Sources */,
 				A00100000000000000000029 /* iPhoneApp/WatchTokenStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
