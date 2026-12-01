@@ -1,5 +1,6 @@
 import SwiftUI
 import WatchKit
+import WidgetKit
 
 private struct WatchLayoutMetricsEnvironmentKey: EnvironmentKey {
     static let defaultValue = WatchLayoutMetrics(width: 198, height: 242)
@@ -50,6 +51,7 @@ struct WatchContentView: View {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var receiver = WatchConnectivityReceiver.shared
     @StateObject private var dashboard = TaskDashboardModel()
+    @AppStorage("watchTaskHaptics") private var taskHaptics = false
     @State private var homePage = 0
     private let foregroundRefreshTimer = Timer.publish(
         every: WatchRefreshPolicy.foregroundRefreshIntervalSeconds,
@@ -99,6 +101,8 @@ struct WatchContentView: View {
                                 }.buttonStyle(.plain)
 
                             }
+                            Toggle("前台待处理触感", isOn: $taskHaptics)
+                                .font(.caption)
                         }.padding(.horizontal, 5).padding(.bottom, 20)
                     }
                     .tag(0)
@@ -114,9 +118,28 @@ struct WatchContentView: View {
         .background(Color.black.ignoresSafeArea())
         .task(id: scenePhase) {
             guard scenePhase == .active else { return }
+            var previous: WatchTaskStatus?
+            var lastConfig: WatchAgentConfig?
             while !Task.isCancelled {
                 if let config = WatchAgentConfigStore().load() {
+                    if config != lastConfig { previous = nil; lastConfig = config }
                     await dashboard.refresh(base: config.macURL, token: config.token)
+                    guard !Task.isCancelled else { return }
+                    let now = Date()
+                    if let status = WatchTaskStatus(dashboard.snapshot?.needsYou, now: now),
+                       dashboard.taskError == nil, status.isCurrent(at: now) {
+                        if previous.map({ status.sampledAt > $0.sampledAt }) ?? true {
+                            if previous?.state != status.state || previous?.count != status.count {
+                                WidgetCenter.shared.reloadTimelines(ofKind: WatchTaskStatus.widgetKind)
+                            }
+                            if taskHaptics && status.shouldNotify(after: previous, now: now) {
+                                WKInterfaceDevice.current().play(.notification)
+                            }
+                            previous = status
+                        }
+                    } else {
+                        previous = nil
+                    }
                 }
                 do { try await Task.sleep(nanoseconds: 10_000_000_000) } catch { return }
             }

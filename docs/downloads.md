@@ -1,6 +1,6 @@
 # 所有版本下载
 
-当前稳定版本 **v3.8.0 · 小更新稳定版 · 第 28 次迭代**，新增 iPhone 锁屏实时活动与灵动岛，支持原聊天续聊及结果审核，保留 Mac、iPhone 与 Apple Watch 共用的“需要你”收件箱和四级状态灯，完整保留纯 Codex 三端适配、四行表盘组件、手表同步恢复和 Antigravity 实验性只读状态。Antigravity 真实账号接入仍未验证。以下均为本项目的完整源码，包含 Mac 后端、iPhone／Apple Watch App 和部署文档。
+当前稳定版本 **v3.9.0 · 小更新稳定版 · 第 29 次迭代**，新增 Apple Watch 智能叠放任务卡，支持 iPhone 锁屏实时活动与灵动岛，支持原聊天续聊及结果审核，保留 Mac、iPhone 与 Apple Watch 共用的“需要你”收件箱和四级状态灯，完整保留纯 Codex 三端适配、四行表盘组件、手表同步恢复和 Antigravity 实验性只读状态。Antigravity 真实账号接入仍未验证。以下均为本项目的完整源码，包含 Mac 后端、iPhone／Apple Watch App 和部署文档。
 
 重大升级才升第一位；常规功能与局部改进升第二位，Bug 修复升第三位；日志、介绍与配图等文档修改不升版本。历史有效版本不改号或下载内容。[查看版本规则](versioning.md)。
 
@@ -10,6 +10,7 @@
 
 | 版本 | 更新类型 | 主要变化 | 源码 ZIP | 对应代码 |
 | --- | --- | --- | --- | --- |
+| **v3.9.0** | 小更新稳定版 | Apple Watch 智能叠放任务卡 | [下载 ZIP](https://github.com/keeencra/codex-quota-watch-plus/archive/refs/tags/v3.9.0.zip) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v3.9.0) |
 | **v3.8.0** | 小更新稳定版 | iPhone 锁屏实时活动与灵动岛 | [下载 ZIP](https://github.com/keeencra/codex-quota-watch-plus/archive/refs/tags/v3.8.0.zip) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v3.8.0) |
 | **v3.7.0** | 小更新稳定版 | iPhone 原聊天续聊与结果审核 | [下载 ZIP](https://github.com/keeencra/codex-quota-watch-plus/archive/refs/tags/v3.7.0.zip) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v3.7.0) |
 | **v3.6.1** | Bug 修复稳定版 | 历史任务误报与菜单栏状态点辨识度 | [下载 ZIP](https://github.com/keeencra/codex-quota-watch-plus/archive/refs/tags/v3.6.1.zip) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v3.6.1) |

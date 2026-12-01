@@ -77,6 +77,13 @@ struct QuotaComplicationView: View {
 }
 
 @main
+struct WatchWidgets: WidgetBundle {
+    var body: some Widget {
+        QuotaWatchWidget()
+        WatchTaskWidget()
+    }
+}
+
 struct QuotaWatchWidget: Widget {
     let kind = "QuotaWatchComplication"
     var body: some WidgetConfiguration {
@@ -85,6 +92,67 @@ struct QuotaWatchWidget: Widget {
         }
         .configurationDisplayName("码伴 · 额度与余额")
         .description("Codex 剩余额度进度条与 DeepSeek 余额，适用于表盘中央矩形位置。")
+        .supportedFamilies([.accessoryRectangular])
+    }
+}
+
+private struct WatchTaskEntry: TimelineEntry {
+    let date: Date
+    let status: WatchTaskStatus?
+
+    var relevance: TimelineEntryRelevance? {
+        guard let status, status.isCurrent(at: date),
+              status.state == .needsYou || status.state == .attention else { return nil }
+        return TimelineEntryRelevance(score: status.state == .needsYou ? 100 : 50,
+                                      duration: status.expiresAt.timeIntervalSince(date))
+    }
+}
+
+private struct WatchTaskProvider: TimelineProvider {
+    func placeholder(in context: Context) -> WatchTaskEntry { .init(date: Date(), status: nil) }
+    func getSnapshot(in context: Context, completion: @escaping (WatchTaskEntry) -> Void) {
+        completion(placeholder(in: context))
+    }
+    func getTimeline(in context: Context, completion: @escaping (Timeline<WatchTaskEntry>) -> Void) {
+        Task {
+            var summary: NeedsYouSnapshot?
+            if let config = WatchAgentConfigStore().load() {
+                summary = try? await ApprovalClient.tasks(base: config.macURL, token: config.token).needsYou
+            }
+            let now = Date()
+            let status = WatchTaskStatus(summary, now: now)
+            var entries = [WatchTaskEntry(date: now, status: status)]
+            if let status, status.isCurrent(at: now) {
+                entries.append(WatchTaskEntry(date: status.expiresAt, status: status))
+            }
+            completion(Timeline(entries: entries, policy: .after(now.addingTimeInterval(15 * 60))))
+        }
+    }
+}
+
+private struct WatchTaskWidget: Widget {
+    let kind = WatchTaskStatus.widgetKind
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: kind, provider: WatchTaskProvider()) { entry in
+            VStack(alignment: .leading, spacing: 2) {
+                Text("码伴 · 任务").font(.caption2).foregroundStyle(.secondary)
+                if let status = entry.status, status.isCurrent(at: entry.date) {
+                    Text(status.state == .idle ? status.label : "\(status.count) 项\(status.label)")
+                        .font(.headline)
+                } else {
+                    Label("等待同步", systemImage: "clock").font(.headline)
+                }
+                if let date = entry.status?.sampledAt {
+                    Text("最近同步 " + date.formatted(date: .omitted, time: .shortened))
+                        .font(.caption2).foregroundStyle(.secondary)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .containerBackground(.black, for: .widget)
+            .accessibilityElement(children: .combine)
+        }
+        .configurationDisplayName("码伴 · 任务状态")
+        .description("在智能叠放查看优先任务状态、数量和最近同步时间。")
         .supportedFamilies([.accessoryRectangular])
     }
 }

@@ -46,12 +46,14 @@ CC3110000000000000000003 = {isa = PBXBuildFile; fileRef = CC31000000000000000000
 		DA0100000000000000000030 /* Shared/TaskActivityState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA0200000000000000000030; };
 		A00100000000000000000031 /* Shared/TaskDashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00200000000000000000030; };
 		C00100000000000000000031 /* Shared/Conversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00200000000000000000030; };
+		AC3800000000000000000002 /* Shared/WatchTaskStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC3800000000000000000001; };
 		A00100000000000000000032 /* Shared/TaskDashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00200000000000000000030; };
 		C00100000000000000000032 /* Shared/Conversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00200000000000000000030; };
 		DA0100000000000000000032 /* Shared/TaskActivityState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA0200000000000000000030; };
 C0DE0000000000000000000A = {isa = PBXBuildFile; fileRef = A00200000000000000000001; };
 C0DE0000000000000000000B = {isa = PBXBuildFile; fileRef = A00200000000000000000002; };
 C0DE0000000000000000000C = {isa = PBXBuildFile; fileRef = A00200000000000000000030; };
+AC3800000000000000000003 = {isa = PBXBuildFile; fileRef = AC3800000000000000000001; };
 C0370000000000000000000C = {isa = PBXBuildFile; fileRef = C00200000000000000000030; };
 C0DE0000000000000000000D = {isa = PBXBuildFile; fileRef = C0DE00000000000000000001; };
 C0DE0000000000000000000E = {isa = PBXBuildFile; fileRef = C0DE00000000000000000002; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -140,6 +142,7 @@ CC3100000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourceco
 		A00200000000000000000028 /* CodingQuotaWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CodingQuotaWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A00200000000000000000030 /* Shared/TaskDashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/TaskDashboard.swift; sourceTree = "<group>"; };
 		C00200000000000000000030 /* Shared/Conversation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/Conversation.swift; sourceTree = "<group>"; };
+		AC3800000000000000000001 /* Shared/WatchTaskStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/WatchTaskStatus.swift; sourceTree = "<group>"; };
 		DA0200000000000000000030 /* Shared/TaskActivityState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/TaskActivityState.swift; sourceTree = "<group>"; };
 C0DE00000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/WatchWidget/QuotaComplication.swift; sourceTree = SOURCE_ROOT; };
 C0DE00000000000000000002 = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = QuotaWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -201,6 +204,7 @@ C0DE00000000000000000002,
 				A00200000000000000000002 /* Shared/UsageClient.swift */,
 				A00200000000000000000030 /* Shared/TaskDashboard.swift */,
 				C00200000000000000000030 /* Shared/Conversation.swift */,
+				AC3800000000000000000001 /* Shared/WatchTaskStatus.swift */,
 				DA0200000000000000000030 /* Shared/TaskActivityState.swift */,
 			);
 			name = Shared;
@@ -445,6 +449,7 @@ C0DE0000000000000000001E,
 				A0010000000000000000000D /* Shared/UsageClient.swift in Sources */,
 				A00100000000000000000031 /* Shared/TaskDashboard.swift in Sources */,
 				C00100000000000000000031 /* Shared/Conversation.swift in Sources */,
+				AC3800000000000000000002 /* Shared/WatchTaskStatus.swift in Sources */,
 				A00100000000000000000007 /* WatchApp/QuotaWatchApp.swift in Sources */,
 				A00100000000000000000008 /* WatchApp/WatchContentView.swift in Sources */,
 				A00100000000000000000009 /* WatchApp/WatchConnectivityReceiver.swift in Sources */,
@@ -469,7 +474,7 @@ CC3110000000000000000003,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-C0DE00000000000000000014 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (C0DE0000000000000000000A, C0DE0000000000000000000B, C0DE0000000000000000000C, C0370000000000000000000C, C0DE0000000000000000000D,); runOnlyForDeploymentPostprocessing = 0; };
+C0DE00000000000000000014 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (C0DE0000000000000000000A, C0DE0000000000000000000B, C0DE0000000000000000000C, C0370000000000000000000C, AC3800000000000000000003, C0DE0000000000000000000D,); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
