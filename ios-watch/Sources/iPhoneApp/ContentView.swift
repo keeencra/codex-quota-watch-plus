@@ -60,11 +60,7 @@ struct ContentView: View {
                                      subtitle: dashboard.approvalMessage, symbol: "checkmark.shield.fill", tint: .orange)
                     }.buttonStyle(.plain)
                     NavigationLink {
-                        List {
-                            Section("官方额度") { bucketRows(snapshot.codex.buckets) }
-                            Section("今日用量") { row("Tokens", NumberFormatters.compactTokens(snapshot.codex.todayTokens)) }
-                            Text(TaskTime.label(snapshot.updatedAt)).font(.caption).foregroundStyle(.secondary)
-                        }.navigationTitle("剩余额度")
+                        quotaDetails
                     } label: {
                         let summary = WidgetQuotaSummary(snapshot: snapshot)
                         OverviewCard(title: "剩余额度", value: summary.windows.first?.percentLabel ?? "—",
@@ -341,19 +337,72 @@ struct ContentView: View {
         }
     }
 
-    @ViewBuilder
-    private func bucketRows(_ buckets: [QuotaBucket]?) -> some View {
-        if let buckets, !buckets.isEmpty {
-            ForEach(Array(buckets.prefix(4).enumerated()), id: \.offset) { _, bucket in
-                HStack {
-                    Text(bucket.label ?? bucket.window ?? "bucket")
-                    Spacer()
-                    Text("\(NumberFormatters.percent(bucket.remainingPercent)) · \(bucket.resetIn ?? "--")")
-                        .monospacedDigit()
-                        .foregroundStyle(.secondary)
+    private var quotaDetails: some View {
+        let buckets = snapshot.codex.buckets ?? []
+        let selection = WatchDisplayData.codexWindows(from: buckets)
+        let windows = selection.windows
+        let additional = buckets.filter { !windows.contains($0) }
+        return List {
+            Section {
+                bucketRows(windows)
+                if snapshot.codex.status == "ok" {
+                    if selection.fiveHour == nil && selection.sevenDay != nil {
+                        Text("本次同步未返回这组额度的 5 小时窗口。").font(.footnote).foregroundStyle(.secondary)
+                    } else if selection.sevenDay == nil && selection.fiveHour != nil {
+                        Text("本次同步未返回这组额度的 7 天窗口。").font(.footnote).foregroundStyle(.secondary)
+                    }
                 }
-                .font(.footnote)
+            } header: {
+                Text("官方额度与续航估算")
+            } footer: {
+                Text("按本窗口开始以来的平均消耗速度估算。接下来的使用强度会影响结果。")
             }
+            if !additional.isEmpty {
+                Section("其他额度窗口") { bucketRows(additional, showSource: true) }
+            }
+            Section("今日用量") { row("Tokens", NumberFormatters.compactTokens(snapshot.codex.todayTokens)) }
+            Text(TaskTime.label(snapshot.updatedAt)).font(.caption).foregroundStyle(.secondary)
+        }.navigationTitle("剩余额度")
+    }
+
+    @ViewBuilder
+    private func bucketRows(_ buckets: [QuotaBucket], showSource: Bool = false) -> some View {
+        if !buckets.isEmpty {
+            ForEach(Array(buckets.enumerated()), id: \.offset) { _, bucket in
+                let supportsForecast = bucket.window == "5h" || bucket.window == "7d"
+                let windowTitle = QuotaDisplayText.windowTitle(bucket.window)
+                let title = supportsForecast && !showSource ? windowTitle : (bucket.label ?? bucket.window ?? bucket.id ?? windowTitle)
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack {
+                        Text(title)
+                        Spacer()
+                        Text("\(NumberFormatters.percent(bucket.remainingPercent)) 剩余 · 重置倒计时 \(bucket.resetIn ?? "--")")
+                            .monospacedDigit()
+                            .foregroundStyle(.secondary)
+                    }
+                    .font(.footnote)
+                    if supportsForecast {
+                        TimelineView(.periodic(from: .now, by: 60)) { context in
+                            forecastText(QuotaDisplayText.runway(bucket: bucket, provider: snapshot.codex, now: context.date))
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+        } else {
+            Text("暂无官方额度窗口，请刷新后查看。").foregroundStyle(.secondary)
+        }
+    }
+
+    private func forecastText(_ estimate: QuotaRunway) -> Text {
+        switch estimate {
+        case .insufficientData: return Text("本窗口暂无可用估算")
+        case .needsRefresh: return Text("请刷新额度后查看估算")
+        case .measuring: return Text("消耗样本不足，暂无法估算")
+        case .exhausted: return Text("最近一次采样时额度已用尽")
+        case .lastsUntilReset: return Text("按当前均速，预计可用至重置")
+        case .runsOut(let date):
+            return Text("预计在重置前用尽 · \(date.formatted(.dateTime.month().day().hour().minute().locale(Locale(identifier: "zh_CN"))))")
         }
     }
 

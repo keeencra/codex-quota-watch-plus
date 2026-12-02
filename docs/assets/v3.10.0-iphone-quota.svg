@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" role="img" aria-labelledby="title desc">
+<title id="title">iPhone 剩余额度与续航估算</title><desc id="desc">虚构示例。七天窗口显示剩余额度与预计用尽时间，本次同步未返回五小时窗口。</desc>
+<rect width="720" height="268" rx="18" fill="#14222c"/>
+<g font-family="system-ui,sans-serif" fill="#f6fbff">
+<text x="30" y="42" font-size="24" font-weight="bold">码伴 · 剩余额度</text><text x="690" y="40" text-anchor="end" fill="#a9c4d3" font-size="16">v3.10.0 · 虚构数据示意</text>
+<rect x="27" y="61" width="666" height="130" rx="14" fill="#243743"/>
+<text x="48" y="96" font-size="21">7 天</text><text x="665" y="96" text-anchor="end" font-size="20">50% 剩余 · 重置倒计时 5d</text>
+<rect x="48" y="113" width="618" height="6" rx="3" fill="#48606e"/><rect x="48" y="113" width="309" height="6" rx="3" fill="#5ed4ab"/>
+<text x="48" y="161" font-size="21">预计在重置前用尽 · 12月4日 10:00</text>
+<text x="30" y="235" font-size="19" fill="#bdd1dc">本次同步未返回这组额度的 5 小时窗口。</text></g></svg>

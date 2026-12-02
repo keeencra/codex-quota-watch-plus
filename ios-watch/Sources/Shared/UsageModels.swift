@@ -874,7 +874,37 @@ public enum NumberFormatters {
     }
 }
 
+public enum QuotaRunway: Equatable {
+    case insufficientData, needsRefresh, measuring, exhausted, lastsUntilReset, runsOut(Date)
+}
+
 public enum QuotaDisplayText {
+    /// Linear projection from the start of a known window, anchored to the quota observation.
+    public static func runway(bucket: QuotaBucket, provider: ProviderUsage, now: Date) -> QuotaRunway {
+        let duration: TimeInterval
+        switch bucket.window {
+        case "5h": duration = 5 * 3600
+        case "7d": duration = 7 * 86400
+        default: return .insufficientData
+        }
+        guard provider.status == "ok", bucket.status == "ok",
+              let raw = provider.quotaUpdatedAt, let observed = parseDate(raw),
+              let reset = bucket.resetAt, reset.isFinite,
+              let remaining = bucket.remainingPercent, (0...100).contains(remaining)
+        else { return .insufficientData }
+        let age = now.timeIntervalSince(observed)
+        guard age >= 0, age <= 900, reset > now.timeIntervalSince1970 else { return .needsRefresh }
+        let timeToReset = reset - observed.timeIntervalSince1970
+        let elapsed = duration - timeToReset
+        guard elapsed >= 0 else { return .insufficientData }
+        if remaining == 0 { return .exhausted }
+        guard elapsed >= 600, remaining < 100 else { return .measuring }
+        let secondsLeft = elapsed * remaining / (100 - remaining)
+        if secondsLeft >= timeToReset { return .lastsUntilReset }
+        let estimate = observed.addingTimeInterval(secondsLeft)
+        return estimate <= now ? .needsRefresh : .runsOut(estimate)
+    }
+
     public static func windowTitle(_ window: String?) -> String {
         switch window {
         case "5h": return "5 小时"
