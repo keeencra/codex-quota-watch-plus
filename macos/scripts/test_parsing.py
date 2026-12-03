@@ -3,7 +3,20 @@ import subprocess
 root = Path(__file__).resolve().parents[1]
 out = root/'build/tests'; out.mkdir(parents=True,exist_ok=True)
 source=(root/'main.swift').read_text().split('let app = NSApplication.shared')[0]
+source = '\n'.join(f.read_text() for f in sorted((root/'Sources/Host').glob('*.swift'))) + '\n' + source
 source+=r'''
+let observed = Date(timeIntervalSince1970: 1_800_000_000)
+func forecast(_ remaining: Int, _ resetAfter: Double, age: Double = 0, cached: Bool = false) -> String {
+    let window = AccountUsageWindow(remainingPercent: remaining, usedPercent: 100 - remaining, windowLabel: "5小时",
+                                    resetsAt: observed.addingTimeInterval(resetAfter), durationMinutes: 300)
+    return window.forecast(observed: observed, now: observed.addingTimeInterval(age), cached: cached)
+}
+assert(forecast(50, 14400).hasPrefix("预计用尽"))
+assert(forecast(80, 14400).contains("可用至重置"))
+assert(forecast(100, 17900).contains("样本不足"))
+assert(forecast(0, 14400).contains("已用尽"))
+assert(forecast(50, 14400, age: 901).contains("请刷新"))
+assert(forecast(50, 14400, cached: true).contains("请刷新"))
 assert(MenuBarSummary.title(codex: "Pro 周72%", balance: nil, error: "未配置 API Key").string == "Pro 周72%")
 assert(MenuBarSummary.title(codex: "Pro 周72%", balance: nil, error: "HTTP 401").string == "Pro 周72% · DS 异常")
 assert(MenuBarSummary.title(codex: "Pro 周72%", balance: nil).string == "Pro 周72%")
@@ -66,6 +79,9 @@ assert(menuBalance([("CNY", "88.88"), ("USD", "0.00")]).menuBarAmount == "¥88.8
 assert(menuBalance([("CNY", "0.00"), ("USD", "20.00")]).menuBarAmount == "$20.00")
 assert(menuBalance([("CNY", "0.00"), ("USD", "0.00")]).menuBarAmount == "¥0.00 / $0.00")
 assert(menuBalance([]).menuBarAmount == "—")
+assert(menuBalance([("USD", "20.00"), ("CNY", "88.88")]).orderedEntries.map { $0.display } == ["¥88.88", "$20.00"])
+assert(menuBalance([("USD", "20.00"), ("CNY", "0.00")]).orderedEntries.map { $0.display } == ["¥0.00", "$20.00"])
+assert(menuBalance([("USD", "20.00")]).orderedEntries.map { $0.display } == ["$20.00"])
 assert(MenuBarSummary.title(codex: "Pro 周16%", balance: menuBalance([("CNY", "88.88"), ("USD", "20.00")])).string == "Pro 周16% · DS ¥88.88 / $20.00")
 print("PASS: menu bar dual currency, CNY only, USD only, zero, empty and final title")
 

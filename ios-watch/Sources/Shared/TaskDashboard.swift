@@ -288,6 +288,16 @@ public struct TaskProjectGroup: Identifiable {
 #if canImport(SwiftUI)
 import SwiftUI
 
+extension View {
+    @ViewBuilder func companionListSurface() -> some View {
+        #if os(iOS)
+        self.scrollContentBackground(.hidden).background(CompanionPalette.base)
+        #else
+        self
+        #endif
+    }
+}
+
 /// Live foreground state only. No titles or approval capabilities are persisted.
 @MainActor public final class TaskDashboardModel: ObservableObject {
     @Published public private(set) var snapshot: TaskDashboardSnapshot?
@@ -362,9 +372,13 @@ public struct OverviewCard: View {
     let tint: Color
     public var body: some View {
         HStack(spacing: 10) {
+            #if os(watchOS)
+            CompanionSymbol(name: symbol, tint: tint == .orange ? CompanionPalette.amber : CompanionPalette.cyan)
+            #else
             Image(systemName: symbol)
                 .font(.system(size: 19, weight: .semibold))
                 .frame(width: 24)
+            #endif
             VStack(alignment: .leading, spacing: 3) {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(value).font(.system(.title3, design: .rounded, weight: .bold)).monospacedDigit()
@@ -380,10 +394,18 @@ public struct OverviewCard: View {
             Image(systemName: "chevron.right").font(.caption2.weight(.bold)).foregroundStyle(.secondary)
             #endif
         }
+        #if os(watchOS)
+        .foregroundStyle(.primary)
+        #else
         .foregroundStyle(readableTint)
+        #endif
         .padding(.horizontal, 12).padding(.vertical, cardVerticalPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
+        #if os(watchOS)
+        .islandSurface(tint == .orange ? CompanionPalette.amber : CompanionPalette.cyan)
+        #else
         .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 16))
+        #endif
         .contentShape(RoundedRectangle(cornerRadius: 16))
     }
     private var readableTint: Color {
@@ -395,7 +417,7 @@ public struct OverviewCard: View {
     }
     private var cardVerticalPadding: CGFloat {
         #if os(watchOS)
-        return 4
+        return 8
         #else
         return 11
         #endif
@@ -410,11 +432,23 @@ public struct TaskOverviewLinks: View {
         model.taskError == nil ? model.snapshot.map { String($0.runningCount) } ?? "—" : "—"
     }
     public var body: some View {
+        inboxLink
+        activityLinks
+    }
+
+    var inboxLink: some View {
         NavigationLink {
             NeedsYouInboxView(model: model, base: base, token: token)
         } label: {
-            NeedsYouStatusCard(status: model.needsYou)
+            if model.snapshot == nil && model.taskError == nil && model.approvalCount == nil {
+                Label("正在连接 Mac", systemImage: "clock").font(.footnote).frame(minHeight: 40)
+            } else {
+                NeedsYouStatusCard(status: model.needsYou)
+            }
         }.buttonStyle(.plain)
+    }
+
+    @ViewBuilder var activityLinks: some View {
         NavigationLink {
             TaskListView(model: model, base: base, token: token)
         } label: {
@@ -426,7 +460,7 @@ public struct TaskOverviewLinks: View {
             ApprovalInboxView(base: base, token: token)
         } label: {
             OverviewCard(title: "待审批", value: model.approvalCount.map(String.init) ?? "—",
-                         subtitle: model.approvalMessage, symbol: "checkmark.shield.fill", tint: .orange)
+                         subtitle: model.approvalMessage, symbol: "hand.raised.fill", tint: .orange)
         }.buttonStyle(.plain)
     }
 }
@@ -450,36 +484,57 @@ public struct NeedsYouStatusCard: View {
 
     public init(status: NeedsYouSnapshot) { self.status = status }
 
+    private var title: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text(status.label).font(.headline)
+            if status.count > 0 {
+                Text(String(status.count))
+                    .font(.system(.title3, design: .rounded, weight: .bold))
+                    .monospacedDigit()
+            }
+        }
+    }
+
+    private var chevron: some View {
+        Image(systemName: "chevron.right")
+            .font(.caption2.weight(.bold))
+            .foregroundStyle(.secondary)
+            .accessibilityHidden(true)
+    }
+
     public var body: some View {
+        #if os(watchOS)
+        VStack(alignment: .leading, spacing: 3) {
+            HStack(spacing: 6) {
+                Circle().fill(status.state.tint).frame(width: 8, height: 8)
+                    .accessibilityHidden(true)
+                title
+                Spacer(minLength: 0)
+                chevron
+            }
+            Text(status.detailText)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.horizontal, 9).padding(.vertical, 7)
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .islandSurface(status.state.tint)
+        #else
         HStack(spacing: 10) {
             NeedsYouStatusLight(state: status.state)
             VStack(alignment: .leading, spacing: 3) {
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(status.label).font(.headline)
-                    if status.count > 0 {
-                        Text("\(status.count)")
-                            .font(.system(.title3, design: .rounded, weight: .bold))
-                            .monospacedDigit()
-                    }
-                }
-                Text(status.detailText)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
+                title
+                Text(status.detailText).font(.caption).foregroundStyle(.secondary).lineLimit(2)
             }
             Spacer(minLength: 0)
-            Image(systemName: "chevron.right")
-                .font(.caption2.weight(.bold))
-                .foregroundStyle(.secondary)
+            chevron
         }
         .foregroundStyle(status.state.tint)
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
+        .padding(.horizontal, 12).padding(.vertical, 10)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(status.state.tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 16))
-        .contentShape(RoundedRectangle(cornerRadius: 16))
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(status.label)，\(status.detailText)")
+        #endif
     }
 }
 
@@ -542,6 +597,7 @@ public struct NeedsYouInboxView: View {
             Text("只显示当前需要你确认、回复、查看异常或正在运行的任务；已完成和归档任务不会进入这里。")
                 .font(.caption2).foregroundStyle(.secondary)
         }
+        .companionListSurface()
         .navigationTitle("需要你")
         .watchReturnButton()
         .task {
@@ -586,7 +642,7 @@ private struct NeedsYouInboxRow: View {
     }
 }
 
-private extension NeedsYouState {
+extension NeedsYouState {
     var tint: Color {
         switch self {
         case .needsYou: return .red
@@ -653,11 +709,17 @@ public struct TaskListView: View {
                             NavigationLink {
                                 TaskProgressView(id: task.id, model: model, base: base, token: token)
                             } label: {
-                                VStack(alignment: .leading, spacing: 6) {
-                                    Text(task.displayTitle).font(.headline).lineLimit(2)
-                                    Text(task.statusLabel).font(.caption.weight(.semibold))
-                                        .foregroundStyle(task.needsAttention ? Color.orange : task.isRunning ? Color.cyan : Color.secondary)
-                                    Text(task.phase).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                                HStack(spacing: 12) {
+                                    #if os(iOS) || os(watchOS)
+                                    CompanionSymbol(name: task.needsAttention ? "exclamationmark.circle" : task.isRunning ? "bolt.fill" : "text.bubble",
+                                                tint: task.needsAttention ? CompanionPalette.amber : task.isRunning ? CompanionPalette.cyan : .secondary)
+                                    #endif
+                                    VStack(alignment: .leading, spacing: 6) {
+                                        Text(task.displayTitle).font(.headline).lineLimit(2)
+                                        Text(task.statusLabel).font(.caption.weight(.semibold))
+                                            .foregroundStyle(task.needsAttention ? Color.orange : task.isRunning ? Color.cyan : Color.secondary)
+                                        Text(task.phase).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                                    }
                                 }.padding(.vertical, 4)
                             }
                         }
@@ -670,6 +732,7 @@ public struct TaskListView: View {
             }
             Button("刷新任务") { Task { await model.refresh(base: base, token: token) } }.disabled(model.loading)
         }
+        .companionListSurface()
         .navigationTitle("任务")
         .watchReturnButton()
     }
@@ -724,7 +787,7 @@ public struct TaskProgressView: View {
             } else {
                 Text("任务已更新，请返回任务列表查看。")
             }
-        }.navigationTitle("任务详情")
+        }.companionListSurface().navigationTitle("任务详情")
         .watchReturnButton()
     }
 }

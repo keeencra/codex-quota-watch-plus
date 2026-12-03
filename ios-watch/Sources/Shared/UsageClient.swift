@@ -146,7 +146,7 @@ public enum ApprovalClient {
         guard var parts = URLComponents(string: base.trimmingCharacters(in: .whitespacesAndNewlines)),
               parts.scheme == "https", let host = parts.host, !host.isEmpty,
               parts.user == nil, parts.password == nil,
-              (path.hasPrefix("/approvals") || path == "/tasks" || isConversationPath(path) || isReviewPath(path) || path == "/antigravity") else { return nil }
+              (path.hasPrefix("/approvals") || path == "/tasks" || isConversationPath(path) || isReviewPath(path) || path == "/antigravity" || path == "/mac-status") else { return nil }
         parts.path = path
         parts.query = nil
         parts.fragment = nil
@@ -180,6 +180,9 @@ public enum ApprovalClient {
     }
     public static func tasks(base: String, token: String) async throws -> TaskDashboardSnapshot {
         try JSONDecoder().decode(TaskDashboardSnapshot.self, from: await send(base: base, token: token, path: "/tasks"))
+    }
+    static func macStatus(base: String, token: String) async throws -> MacStatus {
+        try JSONDecoder().decode(MacStatus.self, from: await send(base: base, token: token, path: "/mac-status"))
     }
     public static func status(base: String, token: String, id: String) async throws -> RemoteApproval {
         guard id.range(of: "^[A-Za-z0-9_-]{32}$", options: .regularExpression) != nil else { throw UsageClientError.invalidURL }
@@ -256,18 +259,30 @@ public struct ApprovalInboxView: View {
                 NavigationLink {
                     ApprovalDetailView(base: base, token: token, initial: request)
                 } label: {
+                    #if os(iOS) || os(watchOS)
+                    HStack(spacing: 12) {
+                        CompanionSymbol(name: "hand.raised.fill", tint: CompanionPalette.amber)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(request.project).font(.headline)
+                            Text(request.tool).font(.subheadline.monospaced()).foregroundStyle(.secondary)
+                        }
+                    }
+                    .padding(.vertical, 5)
+                    #else
                     VStack(alignment: .leading, spacing: 5) {
                         Text(request.project).font(.headline)
                         Label(request.tool, systemImage: "hand.raised.fill")
                             .font(.caption).foregroundStyle(.orange)
                         Text("查看操作详情").font(.caption2).foregroundStyle(.secondary)
                     }
+                    #endif
                 }
             }
             Button("刷新") { Task { await refresh() } }.disabled(loading)
             Text("Bark 提醒后，请打开本页。未出现在这里的授权或提问，请在 Mac 处理。")
                 .font(.caption2).foregroundStyle(.secondary)
         }
+        .companionListSurface()
         .navigationTitle("待审批")
         .watchReturnButton()
         .task {
@@ -305,22 +320,56 @@ private struct ApprovalDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
+                #if os(iOS) || os(watchOS)
+                HStack(spacing: 12) {
+                    CompanionSymbol(name: "hand.raised.fill", tint: CompanionPalette.amber)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(initial.project).font(.title3.bold())
+                        Text(initial.tool).font(.subheadline.monospaced()).foregroundStyle(.secondary)
+                    }
+                }
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("操作详情").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                    Text(initial.details)
+                        #if os(iOS)
+                        .font(.callout.monospaced()).textSelection(.enabled)
+                        #else
+                        .font(.caption.monospaced())
+                        #endif
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding().frame(maxWidth: .infinity, alignment: .leading)
+                .islandSurface(CompanionPalette.amber)
+                #else
                 Text(initial.project).font(.headline)
                 Label(initial.tool, systemImage: "terminal").font(.subheadline)
                 Text("操作详情").font(.caption).foregroundStyle(.secondary)
                 Text(initial.details).font(.system(.caption, design: .monospaced))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
+                #endif
                 if let current {
-                    Text(current.statusLabel).font(.footnote).foregroundStyle(.orange)
                     TimelineView(.periodic(from: .now, by: 1)) { context in
+                        Text(current.statusLabel(at: context.date)).font(.footnote).foregroundStyle(.orange)
                         if current.canDecide(at: context.date) {
                             Text("剩余 \(max(0, Int(current.expires - context.date.timeIntervalSince1970))) 秒")
                                 .font(.caption).monospacedDigit()
+                            #if os(iOS) || os(watchOS)
+                            Button { confirmation = true } label: {
+                                Label("批准本次", systemImage: "checkmark").foregroundStyle(CompanionPalette.base)
+                                    .frame(maxWidth: .infinity, minHeight: 36)
+                            }
+                            .buttonStyle(.borderedProminent).tint(CompanionPalette.mint).disabled(busy)
+                            Button(role: .destructive) { Task { await decide(false) } } label: {
+                                Text("拒绝本次").frame(maxWidth: .infinity, minHeight: 36)
+                            }
+                            .buttonStyle(.bordered).tint(CompanionPalette.destructive).disabled(busy)
+                            #else
                             Button("批准本次") { confirmation = true }
                                 .buttonStyle(.borderedProminent).tint(.green).disabled(busy)
                             Button("拒绝本次", role: .destructive) { Task { await decide(false) } }
                                 .buttonStyle(.bordered).disabled(busy)
+                            #endif
                         }
                     }
                 }
@@ -328,13 +377,30 @@ private struct ApprovalDetailView: View {
                 Button("核对最新状态") { Task { await refresh() } }.disabled(busy)
                 Text("决定交回 Codex 后，仍由 Codex 检查其他规则并执行。")
                     .font(.caption2).foregroundStyle(.secondary)
-            }.padding()
+            }
+            #if os(watchOS)
+            .padding(.horizontal, 4).padding(.bottom, 12)
+            #else
+            .padding()
+            #endif
         }
+        #if os(iOS) || os(watchOS)
+        .background(CompanionPalette.base)
+        #endif
         .navigationTitle("确认操作")
         .watchReturnButton()
         .confirmationDialog("允许上方完整操作执行一次？", isPresented: $confirmation, titleVisibility: .visible) {
             Button("确认批准本次") { Task { await decide(true) } }
             Button("取消", role: .cancel) {}
+        }
+        .task(id: confirmation ? current?.expires : nil) {
+            guard confirmation else { return }
+            if let current, current.canDecide() {
+                let remaining = current.expires - Date().timeIntervalSince1970
+                do { try await Task.sleep(for: .seconds(max(0, remaining))) }
+                catch { return }
+            }
+            confirmation = false
         }
         .task { await refresh() }
     }

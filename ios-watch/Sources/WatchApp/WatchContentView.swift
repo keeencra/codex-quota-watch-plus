@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 import WatchKit
 import WidgetKit
@@ -39,14 +40,6 @@ extension WatchLayoutMetrics {
     }
 }
 
-private extension Color {
-    static let codexGreen = Color(red: 0.188, green: 0.820, blue: 0.345)
-    static let codexBlue = Color(red: 0.039, green: 0.518, blue: 1.000)
-    static let codexAmber = Color(red: 1.000, green: 0.702, blue: 0.039)
-    static let codexRed = Color(red: 1.000, green: 0.271, blue: 0.227)
-    static let codexSecondary = Color(red: 0.922, green: 0.922, blue: 0.961).opacity(0.55)
-}
-
 struct WatchContentView: View {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var receiver = WatchConnectivityReceiver.shared
@@ -58,6 +51,11 @@ struct WatchContentView: View {
         on: .main,
         in: .common
     ).autoconnect()
+
+    private var refreshFailed: Bool {
+        if case .directFailed = receiver.refreshRoute { return true }
+        return false
+    }
 
     var body: some View {
         GeometryReader { proxy in
@@ -76,22 +74,22 @@ struct WatchContentView: View {
                                 Spacer()
                                 Text(receiver.snapshot.codex.planLabel).font(.caption2).foregroundStyle(.secondary)
                             }.padding(.horizontal, 4)
-                            if let config = WatchAgentConfigStore().load() {
-                                TaskOverviewLinks(model: dashboard, base: config.macURL, token: config.token)
+                            let config = WatchAgentConfigStore().load()
+                            let links = config.map { TaskOverviewLinks(model: dashboard, base: $0.macURL, token: $0.token) }
+                            if let links {
+                                links.inboxLink
                             } else {
-                                Text("请先在手机完成配对和同步").font(.caption).foregroundStyle(.secondary)
-                            }
-                            NavigationLink("Antigravity · 实验性") {
-                                let config = WatchAgentConfigStore().load()
-                                AntigravityStatusView(base: config?.macURL ?? "", token: config?.token ?? "")
+                                Label("请先在 iPhone 配对并同步", systemImage: "iphone")
+                                    .font(.footnote).foregroundStyle(.secondary)
                             }
                             NavigationLink {
-                                CodexQuotaPage(snapshot: receiver.snapshot)
+                                CodexQuotaPage(snapshot: receiver.snapshot, failed: refreshFailed)
                             } label: {
-                                let summary = WidgetQuotaSummary(snapshot: receiver.snapshot)
-                                OverviewCard(title: "剩余额度", value: summary.windows.first?.percentLabel ?? "—",
-                                             subtitle: summary.windows.first.map { $0.title + " · " + summary.planLabel },
-                                             symbol: "chart.pie.fill", tint: .green)
+                                TimelineView(.periodic(from: .now, by: 60)) { context in
+                                    let selection = WatchDisplayData.codexWindows(from: receiver.snapshot.codex.buckets)
+                                    WatchQuotaRow(snapshot: receiver.snapshot, bucket: selection.sevenDay ?? selection.fiveHour ?? selection.otherWindows.first,
+                                                 now: context.date, failed: refreshFailed, overview: true)
+                                }
                             }.buttonStyle(.plain)
                             if receiver.snapshot.showsDeepSeek {
                                 NavigationLink {
@@ -99,14 +97,18 @@ struct WatchContentView: View {
                                 } label: {
                                     DeepSeekBalanceCard(balance: receiver.snapshot.deepseek)
                                 }.buttonStyle(.plain)
-
+                            }
+                            if let links { links.activityLinks }
+                            MacStatusLink(base: config?.macURL ?? "", token: config?.token ?? "")
+                            NavigationLink("Antigravity · 实验性") {
+                                AntigravityStatusView(base: config?.macURL ?? "", token: config?.token ?? "")
                             }
                             Toggle("前台待处理触感", isOn: $taskHaptics)
                                 .font(.caption)
                         }.padding(.horizontal, 5).padding(.bottom, 20)
                     }
                     .tag(0)
-                    CodexQuotaPage(snapshot: receiver.snapshot, showsReturnButton: false)
+                    CodexQuotaPage(snapshot: receiver.snapshot, failed: refreshFailed, showsReturnButton: false)
                         .tag(1)
                     LocalTodayPage(usage: receiver.snapshot.codex)
                         .tag(2)
@@ -167,288 +169,87 @@ struct WatchContentView: View {
 }
 
 private struct CodexQuotaPage: View {
-    @Environment(\.watchLayoutMetrics) private var metrics
     let snapshot: WatchSnapshot
+    var failed = false
     var showsReturnButton = true
 
-    private var selection: CodexWindowSelection {
-        WatchDisplayData.codexWindows(from: snapshot.codex.buckets)
-    }
-
     var body: some View {
-        let isDualWindow = selection.windows.count > 1
-
-        VStack(alignment: .leading, spacing: metrics.space(isDualWindow ? 4 : 10)) {
-            VStack(alignment: .leading, spacing: metrics.space(isDualWindow ? 5 : 15)) {
-                ForEach(selection.windows, id: \.stableID) { bucket in
-                    QuotaWindowBlock(
-                        title: QuotaDisplayText.windowTitle(bucket.window),
-                        bucket: bucket,
-                        fallback: snapshot.codex,
-                        healthyColor: bucket.window == "7d" ? .codexBlue : .codexGreen,
-                        isCondensed: isDualWindow
-                    )
-                }
-                if selection.windows.isEmpty {
-                    Text("暂无额度数据")
-                        .foregroundStyle(Color.codexSecondary)
-                }
-            }
-            .frame(maxHeight: .infinity, alignment: isDualWindow ? .top : .center)
-
-            QuotaResetCards(selection: selection, fallback: snapshot.codex, snapshot: snapshot)
-
-            QuotaPageFooter(snapshot: snapshot, selection: selection)
-        }
-        .padding(.horizontal, metrics.cgOuterHorizontalPadding + metrics.space(4))
-        .padding(.top, metrics.space(4))
-        .padding(.bottom, metrics.space(isDualWindow ? 10 : 18))
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .foregroundStyle(.white)
-        .background(Color.black)
-        .watchReturnButton(enabled: showsReturnButton)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                HStack(spacing: 4) {
-                    Text("Codex").font(.system(size: 13, weight: .bold, design: .rounded))
-                    if let codexBadge {
-                        Text(codexBadge).font(.system(size: 10, weight: .semibold))
-                            .foregroundStyle(.secondary)
+        let selection = WatchDisplayData.codexWindows(from: snapshot.codex.buckets)
+        let windows = [selection.sevenDay, selection.fiveHour].compactMap { $0 } + selection.otherWindows
+        ScrollView {
+            VStack(alignment: .leading, spacing: 7) {
+                HStack {
+                    Label("Codex", systemImage: "terminal").font(.headline)
+                    Spacer(minLength: 3)
+                    if snapshot.codex.planLabel != "套餐未知" {
+                        Text(snapshot.codex.planLabel).font(.caption).foregroundStyle(CompanionPalette.violet)
                     }
                 }
-                .lineLimit(1)
-                .minimumScaleFactor(0.75)
-                .accessibilityElement(children: .combine)
-            }
-        }
-    }
-
-    private var codexBadge: String? {
-        snapshot.codex.status == "ok" ? snapshot.codex.planLabel : WatchDisplayText.providerBadge(snapshot.codex, fallback: snapshot.codex.status)
-    }
-
-}
-
-private struct WatchPageHeader: View {
-    @Environment(\.watchLayoutMetrics) private var metrics
-    let title: String
-    let badge: String?
-    let time: String?
-
-    var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: metrics.space(5)) {
-            Text(title)
-                .font(.system(size: metrics.font(17), weight: .heavy, design: .rounded))
-                .lineLimit(1)
-                .minimumScaleFactor(0.72)
-            if let badge {
-                Text(badge)
-                    .font(.system(size: metrics.font(8), weight: .heavy, design: .rounded))
-                    .foregroundStyle(Color.codexSecondary)
-                    .padding(.horizontal, metrics.space(5))
-                    .padding(.vertical, metrics.space(2))
-                    .background(Color.white.opacity(0.12), in: Capsule())
-                    .lineLimit(1)
-            }
-            Spacer(minLength: 0)
-            if let time {
-                Text(time)
-                    .font(.system(size: metrics.font(13), weight: .bold, design: .rounded))
-                    .monospacedDigit()
-            }
-        }
-    }
-}
-
-private struct QuotaWindowBlock: View {
-    @Environment(\.watchLayoutMetrics) private var metrics
-    let title: String
-    let bucket: QuotaBucket?
-    let fallback: ProviderUsage
-    let healthyColor: Color
-    let isCondensed: Bool
-
-    private var remaining: Double? {
-        QuotaDisplayText.remainingPercent(bucket: bucket, fallback: fallback)
-    }
-
-    private var usedLabel: String {
-        QuotaDisplayText.usedLabel(bucket: bucket, fallback: fallback)
-    }
-
-    private var accent: Color {
-        guard let remaining else { return .codexSecondary }
-        if QuotaDisplayText.isCriticalRemaining(remaining) { return .codexRed }
-        if remaining <= 25 { return .codexAmber }
-        return healthyColor
-    }
-
-    private var isCritical: Bool {
-        QuotaDisplayText.isCriticalRemaining(remaining)
-    }
-
-    private var contentSpacing: CGFloat {
-        metrics.space(isCondensed ? 3 : 6)
-    }
-
-    private var titleFontSize: CGFloat {
-        metrics.font(isCondensed ? 12 : 14)
-    }
-
-    private var quotaFontSize: CGFloat {
-        CGFloat(isCondensed ? metrics.dualWindowQuotaHeadlineFontSize : metrics.quotaHeadlineFontSize)
-    }
-
-    private var segmentHeight: CGFloat {
-        metrics.space(CGFloat(isCondensed ? metrics.dualWindowSegmentHeight : 13))
-    }
-
-    private var footerFontSize: CGFloat {
-        CGFloat(metrics.quotaSubLabelFontSize)
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: contentSpacing) {
-            HStack(alignment: .firstTextBaseline, spacing: metrics.space(6)) {
-                Text(isCritical ? "\(title) \u{26a0}" : title)
-                .font(.system(size: titleFontSize, weight: .heavy, design: .rounded))
-                .foregroundStyle(accent)
-                Spacer(minLength: 4)
-                Text(NumberFormatters.percent(remaining))
-                    .font(.system(size: quotaFontSize, weight: .heavy, design: .rounded))
-                    .monospacedDigit()
-                    .foregroundStyle(accent)
-                    .shadow(color: accent.opacity(0.55), radius: isCritical ? 6 : 3)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.65)
-            }
-
-            LEDSegmentBar(value: remaining, activeColor: accent, segmentCount: metrics.segmentCount)
-                .frame(height: segmentHeight)
-
-            HStack(spacing: metrics.space(4)) {
-                Text("\u{5269}\u{4f59}")
-                    .foregroundStyle(Color.codexSecondary)
-                Spacer(minLength: 0)
-                Text(usedLabel)
-                    .foregroundStyle(Color.codexSecondary)
-            }
-            .font(.system(size: footerFontSize, weight: .semibold, design: .rounded))
-            .lineLimit(1)
-            .minimumScaleFactor(0.72)
-        }
-    }
-}
-
-private struct QuotaResetCards: View {
-    @Environment(\.watchLayoutMetrics) private var metrics
-    let selection: CodexWindowSelection
-    let fallback: ProviderUsage
-    let snapshot: WatchSnapshot
-
-    var body: some View {
-        HStack(spacing: metrics.space(8)) {
-            ForEach(selection.windows, id: \.stableID) { bucket in
-                QuotaResetCard(
-                    title: "重置(\(bucket.window ?? "--"))",
-                    bucket: bucket,
-                    fallback: fallback,
-                    snapshot: snapshot,
-                    accent: bucket.window == "7d" ? .codexBlue : .codexGreen
-                )
-            }
-        }
-    }
-}
-
-private struct QuotaResetCard: View {
-    @Environment(\.watchLayoutMetrics) private var metrics
-    let title: String
-    let bucket: QuotaBucket?
-    let fallback: ProviderUsage
-    let snapshot: WatchSnapshot
-    let accent: Color
-
-    private var resetValue: String {
-        QuotaDisplayText.resetTimeLabel(bucket: bucket, fallback: fallback, snapshot: snapshot)
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: metrics.space(2)) {
-            Text(title)
-                .font(.system(size: CGFloat(metrics.resetTitleFontSize), weight: .heavy, design: .rounded))
-                .foregroundStyle(Color.codexSecondary)
-            Text(resetValue)
-                .font(.system(size: metrics.font(13), weight: .heavy, design: .rounded))
-                .monospacedDigit()
-                .foregroundStyle(resetValue == "--" ? Color.codexSecondary : accent)
-                .lineLimit(1)
-                .minimumScaleFactor(0.68)
-        }
-        .padding(.horizontal, metrics.space(8))
-        .padding(.vertical, metrics.space(6))
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 8)
-                .stroke(Color.white.opacity(0.16), lineWidth: 1)
-                .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.04)))
-        )
-    }
-}
-
-private struct QuotaPageFooter: View {
-    @Environment(\.watchLayoutMetrics) private var metrics
-    let snapshot: WatchSnapshot
-    let selection: CodexWindowSelection
-
-    private var modelLabel: String {
-        QuotaDisplayText.codexFooterModelLabel(selection: selection, fallback: snapshot.codex)
-    }
-
-    var body: some View {
-        VStack(spacing: metrics.space(7)) {
-            Rectangle()
-                .fill(Color.white.opacity(0.12))
-                .frame(height: 1)
-
-            HStack(alignment: .center, spacing: metrics.space(6)) {
-                RoundedRectangle(cornerRadius: 2)
-                    .fill(Color.codexGreen)
-                    .frame(width: metrics.space(8), height: metrics.space(8))
-                Text(modelLabel)
-                    .font(.system(size: metrics.font(11), weight: .heavy, design: .rounded))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-                Spacer(minLength: metrics.space(8))
+                TimelineView(.periodic(from: .now, by: 60)) { context in
+                    if windows.isEmpty {
+                        WatchQuotaRow(snapshot: snapshot, bucket: nil, now: context.date, failed: failed)
+                    } else {
+                        ForEach(Array(windows.enumerated()), id: \.offset) { _, bucket in
+                            WatchQuotaRow(snapshot: snapshot, bucket: bucket, now: context.date, failed: failed)
+                        }
+                    }
+                }
+                Text(QuotaDisplayText.codexFooterModelLabel(selection: selection, fallback: snapshot.codex))
+                    .font(.footnote.weight(.medium))
                 Text(QuotaDisplayText.watchUpdateLabel(snapshot: snapshot))
-                    .foregroundStyle(Color.codexSecondary)
-                    .font(.system(size: CGFloat(metrics.footerMetaFontSize), weight: .semibold, design: .rounded))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.65)
+                    .font(.caption2).foregroundStyle(.secondary)
             }
+            .padding(.horizontal, 5).padding(.bottom, 18)
         }
+        .watchReturnButton(enabled: showsReturnButton)
     }
 }
 
-private struct LEDSegmentBar: View {
-    let value: Double?
-    let activeColor: Color
-    let segmentCount: Int
-
-    private var activeSegments: Int {
-        let clamped = min(max((value ?? 0) / 100, 0), 1)
-        return Int((clamped * Double(segmentCount)).rounded(.up))
-    }
+private struct WatchQuotaRow: View {
+    let snapshot: WatchSnapshot
+    let bucket: QuotaBucket?
+    let now: Date
+    let failed: Bool
+    var overview = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(spacing: 3) {
-            ForEach(0..<segmentCount, id: \.self) { index in
-                RoundedRectangle(cornerRadius: 1.5)
-                    .fill(index < activeSegments ? activeColor : activeColor.opacity(0.16))
-                    .frame(maxWidth: .infinity)
+        let configured = snapshot.codex.status != "not_configured"
+        let percent = configured ? QuotaDisplayText.remainingPercent(bucket: bucket, fallback: snapshot.codex) : nil
+        let cached = configured && WatchComplicationSummary(snapshot: snapshot, failed: failed, now: now).cached
+        let window = QuotaDisplayText.windowTitle(bucket?.window ?? snapshot.codex.window)
+        let layout = typeSize >= .xxLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 9))
+        VStack(alignment: .leading, spacing: 7) {
+            layout {
+                CompanionQuotaRing(percent: percent, cached: cached)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(configured && window != "额度" ? window + "额度" : "剩余额度").font(.headline)
+                    if configured {
+                        Text(QuotaDisplayText.windowResetLabel(bucket: bucket, snapshot: snapshot, now: now))
+                            .font(.caption2).foregroundStyle(.secondary)
+                            .lineLimit(typeSize >= .xxLarge ? nil : 1).minimumScaleFactor(0.82)
+                    } else {
+                        Text("等待同步").font(.caption2).foregroundStyle(.secondary)
+                    }
+                    if cached {
+                        Label("缓存", systemImage: "clock").font(.caption2).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            if !overview, configured {
+                if let used = QuotaDisplayText.usedPercent(bucket: bucket, fallback: snapshot.codex) {
+                    Text("已用 " + NumberFormatters.percent(used)).font(.caption2).foregroundStyle(.secondary)
+                }
+                if !cached, let bucket, ["7d", "5h"].contains(bucket.window) {
+                    Text(QuotaDisplayText.runway(bucket: bucket, provider: snapshot.codex, now: now).displayLabel)
+                        .font(.caption2).foregroundStyle(CompanionPalette.violet)
+                }
             }
         }
-        .accessibilityLabel("Quota \(NumberFormatters.percent(value))")
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .islandSurface(CompanionPalette.violet)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -473,44 +274,34 @@ private struct LocalTodayPage: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: metrics.space(9)) {
-            WatchPageHeader(title: "\u{4eca}\u{65e5}\u{7528}\u{91cf}", badge: nil, time: nil)
-
-            VStack(alignment: .leading, spacing: metrics.space(1)) {
-                Text(NumberFormatters.compactTokens(usage.todayTokens))
-                    .font(.system(size: metrics.font(38), weight: .heavy, design: .rounded))
-                    .monospacedDigit()
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                Text("tokens")
-                    .font(.system(size: metrics.font(11), weight: .semibold, design: .rounded))
-                    .foregroundStyle(Color.codexSecondary)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 9) {
+                Text("今日用量").font(.headline)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(NumberFormatters.compactTokens(usage.todayTokens))
+                        .font(.title.bold()).monospacedDigit()
+                    Text("tokens").font(.caption2).foregroundStyle(.secondary)
+                }
+                VStack(alignment: .leading, spacing: 5) {
+                    Text("24 小时分布").font(.footnote.weight(.semibold))
+                    HourlyHistogram(bins: bins, maxTokens: maxTokens)
+                        .frame(height: metrics.space(70))
+                    HStack {
+                        Text("0h")
+                        Spacer()
+                        Text(peakLabel)
+                        Spacer()
+                        Text("现在")
+                    }
+                    .font(.caption2).foregroundStyle(.secondary)
+                }
+                .padding(8)
+                .islandSurface(CompanionPalette.violet)
+                TokenTotalsRow(usage: usage)
             }
-
-            Text("24 \u{5c0f}\u{65f6}\u{5206}\u{5e03}")
-                .font(.system(size: metrics.font(11), weight: .semibold, design: .rounded))
-                .foregroundStyle(Color.codexSecondary)
-
-            HourlyHistogram(bins: bins, maxTokens: maxTokens)
-                .frame(height: metrics.space(70))
-
-            HStack {
-                Text("0h")
-                Spacer()
-                Text(peakLabel)
-                Spacer()
-                Text("now")
-            }
-            .font(.system(size: metrics.font(8), weight: .semibold, design: .rounded))
-            .foregroundStyle(Color.codexSecondary)
-
-            TokenTotalsRow(usage: usage)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 5).padding(.bottom, 18)
         }
-        .padding(.horizontal, metrics.cgOuterHorizontalPadding + metrics.space(4))
-        .padding(.top, metrics.cgOuterVerticalPadding + metrics.space(6))
-        .padding(.bottom, metrics.space(18))
-        .foregroundStyle(.white)
-        .background(Color.black)
     }
 
     private var peakLabel: String {
@@ -537,7 +328,7 @@ private struct HourlyHistogram: View {
             ForEach(renderedBins) { bin in
                 let level = bin.intensity(maxTokens: maxTokens)
                 RoundedRectangle(cornerRadius: 2.5)
-                    .fill(bin.tokens == peakTokens && peakTokens > 0 ? Color.codexGreen : Color.codexGreen.opacity(0.48))
+                    .fill(bin.tokens == peakTokens && peakTokens > 0 ? CompanionPalette.violet : CompanionPalette.violet.opacity(0.48))
                     .frame(maxWidth: .infinity)
                     .frame(height: metrics.space(8 + CGFloat(level) * 58))
                     .opacity(bin.tokens == 0 ? 0.22 : 1)
@@ -554,9 +345,9 @@ private struct TokenTotalsRow: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            TokenTotal(label: "in", value: usage.todayInputTokens ?? 0, color: .codexGreen)
-            TokenTotal(label: "out", value: usage.todayOutputTokens ?? 0, color: .codexBlue)
-            TokenTotal(label: "cache", value: usage.todayCacheTokens ?? 0, color: Color(red: 0.42, green: 0.52, blue: 1.0))
+            TokenTotal(label: "in", value: usage.todayInputTokens ?? 0, color: CompanionPalette.violet)
+            TokenTotal(label: "out", value: usage.todayOutputTokens ?? 0, color: CompanionPalette.cyan)
+            TokenTotal(label: "cache", value: usage.todayCacheTokens ?? 0, color: CompanionPalette.mint)
         }
         .frame(maxWidth: .infinity, alignment: .center)
     }

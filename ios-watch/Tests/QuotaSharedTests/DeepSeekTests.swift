@@ -34,15 +34,15 @@ final class DeepSeekTests: XCTestCase {
     func testBalanceSurvivesPhoneWatchAndCacheRoundtrip() throws {
         let balance = try JSONDecoder().decode(DeepSeekBalance.self, from: Data("""
         {"status":"ok","updated_at":"2026-09-13T00:00:00Z","is_available":false,
-         "balance_infos":[{"currency":"CNY","total_balance":"0.0000","granted_balance":"0.00","topped_up_balance":"0.00"},
-         {"currency":"USD","total_balance":"0.123456","granted_balance":"0.00","topped_up_balance":"0.123456"}]}
+         "balance_infos":[{"currency":"USD","total_balance":"0.123456","granted_balance":"0.00","topped_up_balance":"0.123456"},
+         {"currency":"CNY","total_balance":"0.0000","granted_balance":"0.00","topped_up_balance":"0.00"}]}
         """.utf8))
         var snapshot = WatchSnapshot.placeholder
         snapshot.deepseek = balance
         let decoded = try JSONDecoder().decode(WatchSnapshot.self, from: JSONEncoder().encode(snapshot))
         XCTAssertEqual(decoded.deepseek, balance)
-        XCTAssertEqual(balance.balanceInfos[0].compactTotal, "0")
-        XCTAssertEqual(balance.balanceInfos[1].compactTotal, "0.123456")
+        XCTAssertEqual(balance.orderedEntries[0].compactTotal, "0")
+        XCTAssertEqual(balance.orderedEntries[1].compactTotal, "0.123456")
         XCTAssertEqual(balance.summary, "CNY 0.0000 · USD 0.123456")
         XCTAssertTrue(balance.statusMessage.contains("不足"))
     }

@@ -878,7 +878,36 @@ public enum QuotaRunway: Equatable {
     case insufficientData, needsRefresh, measuring, exhausted, lastsUntilReset, runsOut(Date)
 }
 
+extension QuotaRunway {
+    var displayLabel: String {
+        switch self {
+        case .insufficientData: return "本窗口暂无可用估算"
+        case .needsRefresh: return "请刷新额度后查看估算"
+        case .measuring: return "消耗样本不足，暂无法估算"
+        case .exhausted: return "最近一次采样时额度已用尽"
+        case .lastsUntilReset: return "按当前均速，预计可用至重置"
+        case .runsOut(let date):
+            return "预计在重置前用尽 · " + date.formatted(.dateTime.month().day().hour().minute().locale(Locale(identifier: "zh_CN")))
+        }
+    }
+}
+
 public enum QuotaDisplayText {
+    static func windowResetLabel(bucket: QuotaBucket?, snapshot: WatchSnapshot, now: Date) -> String {
+        if let epoch = bucket?.resetAt, epoch.isFinite, epoch > 0 {
+            guard epoch > now.timeIntervalSince1970 else { return "重置时间待刷新" }
+            #if os(watchOS)
+            return Date(timeIntervalSince1970: epoch)
+                .formatted(.dateTime.month(.twoDigits).day(.twoDigits).hour().minute().locale(Locale(identifier: "zh_CN"))) + " 重置"
+            #else
+            return Date(timeIntervalSince1970: epoch).formatted(.dateTime.month().day().hour().minute().locale(Locale(identifier: "zh_CN"))) + " 重置"
+            #endif
+        }
+        let reset = QuotaDisplayText.resetTimeLabel(bucket: bucket, fallback: snapshot.codex, snapshot: snapshot)
+        return reset == "--" ? "重置时间待同步" : reset + " 重置"
+    }
+
+
     /// Linear projection from the start of a known window, anchored to the quota observation.
     public static func runway(bucket: QuotaBucket, provider: ProviderUsage, now: Date) -> QuotaRunway {
         let duration: TimeInterval
@@ -1380,8 +1409,11 @@ public struct RemoteApproval: Codable, Identifiable, Equatable {
     public func canDecide(at date: Date = Date()) -> Bool {
         status == "pending" && expires > date.timeIntervalSince1970 && !details.isEmpty
     }
-    public var statusLabel: String {
+    public var statusLabel: String { statusLabel(at: Date()) }
+
+    public func statusLabel(at date: Date) -> String {
         switch status {
+        case "pending" where expires <= date.timeIntervalSince1970: return "已过期，请回 Mac 确认"
         case "pending": return "等待你的决定"
         case "submitted": return "已提交，等待 Mac 接收"
         case "consumed": return decision == "allow" ? "批准已交回 Codex" : "拒绝已交回 Codex"
@@ -1407,11 +1439,65 @@ public extension WatchSnapshot {
     }
 }
 
+struct MacStatus: Decodable {
+    struct Battery: Decodable {
+        let symbol: String
+        let percent: Int?
+        let parts: [String: Int]
+
+        var type: String {
+            switch symbol {
+            case "laptopcomputer": return "Mac 电池"
+            case "computermouse.fill": return "鼠标"
+            case "keyboard": return "键盘"
+            case "rectangle.and.hand.point.up.left": return "触控板"
+            case "headphones": return "头戴式耳机"
+            case "earbuds": return "耳塞"
+            case "hifispeaker.fill": return "音箱"
+            case "gamecontroller.fill": return "手柄"
+            case "cable.connector": return "USB 接收器"
+            default: return "无线设备"
+            }
+        }
+        var detail: String {
+            ["左耳", "右耳", "充电盒"].compactMap { key in
+                parts[key].map { "\(key) \($0)%" }
+            }.joined(separator: " · ")
+        }
+    }
+
+    let sampledAt: TimeInterval?
+    let cpu: Double?
+    let gpu: Double?
+    let memory: Double?
+    let memoryUsage: String?
+    let frequency: String?
+    let temperature: Double?
+    let disk: String?
+    let network: String?
+    let wirelessAt: TimeInterval?
+    let wirelessStatus: String
+    let devices: [Battery]
+
+    func title(at index: Int) -> String {
+        let type = devices[index].type
+        let matches = devices.indices.filter { devices[$0].type == type }
+        guard matches.count > 1, let number = matches.firstIndex(of: index) else { return type }
+        return "\(type) \(number + 1)"
+    }
+}
+
 public struct DeepSeekBalance: Codable, Equatable {
     public let status: String
     public let updatedAt: String?
     public let isAvailable: Bool?
     public let balanceInfos: [DeepSeekBalanceInfo]
+    var orderedEntries: [DeepSeekBalanceInfo] {
+        func rank(_ code: String) -> Int { code == "CNY" ? 0 : code == "USD" ? 1 : 2 }
+        return balanceInfos.sorted {
+            (rank($0.currency), $0.currency) < (rank($1.currency), $1.currency)
+        }
+    }
     public let error: String?
     enum CodingKeys: String, CodingKey {
         case status, error
@@ -1419,7 +1505,7 @@ public struct DeepSeekBalance: Codable, Equatable {
     }
     public var summary: String {
         guard status == "ok", !balanceInfos.isEmpty else { return status == "not_configured" ? "未配置" : "暂不可用" }
-        return balanceInfos.map { $0.currency + " " + $0.totalBalance }.joined(separator: " · ")
+        return orderedEntries.map { $0.currency + " " + $0.totalBalance }.joined(separator: " · ")
     }
     public var statusMessage: String {
         if status == "not_configured" { return "请在 Mac 配置 DeepSeek API Key，然后刷新。" }
@@ -1434,6 +1520,13 @@ public struct DeepSeekBalanceInfo: Codable, Equatable, Identifiable {
     public let grantedBalance: String
     public let toppedUpBalance: String
     public var id: String { currency }
+    var formattedAmount: String {
+        switch currency {
+        case "CNY": return "¥" + compactTotal
+        case "USD": return "$" + compactTotal
+        default: return currency + " " + compactTotal
+        }
+    }
     public var compactTotal: String {
         guard totalBalance.contains(".") else { return totalBalance }
         var result = totalBalance
@@ -1454,29 +1547,59 @@ public struct DeepSeekBalanceCard: View {
     public let balance: DeepSeekBalance?
     public init(balance: DeepSeekBalance?) { self.balance = balance }
     public var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Label("DeepSeek", systemImage: "creditcard.fill").font(.headline)
-                Spacer(minLength: 2)
-                Image(systemName: "chevron.right").font(.caption2)
-            }.foregroundStyle(.blue)
+        VStack(alignment: .leading, spacing: 7) {
+            HStack(spacing: 7) {
+                DeepSeekMark()
+                Text("DeepSeek").font(.headline)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.caption2.bold()).foregroundStyle(.secondary)
+            }
             if let balance, balance.status == "ok", !balance.balanceInfos.isEmpty {
-                ForEach(balance.balanceInfos) { info in
-                    HStack(alignment: .firstTextBaseline) {
-                        Text(info.currency).font(.caption)
-                        Spacer(minLength: 4)
-                        Text(info.totalBalance).font(.system(.headline, design: .rounded)).monospacedDigit()
-                            .minimumScaleFactor(0.6).lineLimit(1)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 14) {
+                        amounts(balance)
+                    }
+                    VStack(alignment: .leading, spacing: 4) {
+                        amounts(balance)
                     }
                 }
+                #if os(watchOS)
                 Text("上次采集余额").font(.caption2).foregroundStyle(.secondary)
+                #endif
             } else {
                 Text(balance?.summary ?? "未同步").font(.caption).foregroundStyle(.secondary)
             }
         }
-        .padding(10).frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.blue.opacity(0.12), in: RoundedRectangle(cornerRadius: 16))
-        .contentShape(RoundedRectangle(cornerRadius: 16))
+        #if os(watchOS)
+        .padding(10)
+        #else
+        .padding(15)
+        #endif
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .islandSurface(CompanionPalette.mint)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func amounts(_ balance: DeepSeekBalance) -> some View {
+        ForEach(balance.orderedEntries) { info in
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                #if os(iOS)
+                if info.currency == "CNY" || info.currency == "USD" {
+                    Text(info.currency).font(.caption).foregroundStyle(.secondary)
+                }
+                #endif
+                Text(info.formattedAmount)
+                    #if os(iOS)
+                    .font(.system(.title3, design: .rounded, weight: .bold))
+                    #else
+                    .font(.system(.headline, design: .rounded, weight: .bold))
+                    #endif
+                    .monospacedDigit()
+                    .foregroundStyle(info.currency == "CNY" ? CompanionPalette.mint : .primary)
+                    .accessibilityLabel(info.currency + " " + info.compactTotal)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 }
 
@@ -1486,18 +1609,29 @@ public struct DeepSeekBalanceView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text("DeepSeek").font(.headline).foregroundStyle(.blue)
+                HStack {
+                    DeepSeekMark()
+                    Text("DeepSeek").font(.headline)
+                }
                 Text(balance?.statusMessage ?? "请更新 Mac 服务并刷新余额。")
                     .font(.caption).foregroundStyle(.secondary)
                 if let balance, balance.status == "ok" {
-                    ForEach(balance.balanceInfos) { info in
+                    ForEach(balance.orderedEntries) { info in
                         VStack(alignment: .leading, spacing: 8) {
                             Text("总余额 · \(info.currency)").font(.caption).foregroundStyle(.secondary)
                             Text(info.totalBalance).font(.system(.title2, design: .rounded).bold())
                                 .minimumScaleFactor(0.65).lineLimit(1)
                             Text("充值余额  \(info.toppedUpBalance)").font(.caption)
                             Text("赠送余额  \(info.grantedBalance)").font(.caption)
-                        }.frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        #if os(watchOS)
+                        .padding(10)
+                        #else
+                        .padding()
+                        #endif
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .islandSurface(CompanionPalette.mint)
+
                     }
                     if let date = balance.updatedAt {
                         Text("余额采集 · \(TaskTime.label(date))")
@@ -1508,6 +1642,7 @@ public struct DeepSeekBalanceView: View {
                 }
             }.frame(maxWidth: .infinity, alignment: .leading).padding()
         }
+        .background(CompanionPalette.base)
         .navigationTitle("账户余额")
         .watchReturnButton()
     }
@@ -1626,9 +1761,7 @@ public struct WatchComplicationSummary {
         }()
         cached = snapshot != nil && (failed || summary.status == .error || snapshot?.codex.error != nil || date == nil || now.timeIntervalSince(date ?? .distantPast) >= 900)
         if let ds = snapshot?.deepseek, ds.status == "ok", !ds.balanceInfos.isEmpty {
-            balance = "DeepSeek " + ds.balanceInfos.map {
-                ($0.currency == "CNY" ? "¥" : ($0.currency == "USD" ? "$" : $0.currency + " ")) + $0.compactTotal
-            }.joined(separator: " / ")
+            balance = "DeepSeek " + ds.orderedEntries.map(\.formattedAmount).joined(separator: " / ")
         } else {
             balance = snapshot?.deepseek == nil || snapshot?.deepseek?.status == "not_configured" ? "" : "DeepSeek 暂不可用"
         }

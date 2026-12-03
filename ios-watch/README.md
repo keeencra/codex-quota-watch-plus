@@ -1,13 +1,22 @@
 # iOS / watchOS Source
 
-This directory contains SwiftUI source files for three Xcode targets:
+Open **Mac 状态** from either device’s overview to see Mac performance and battery levels. It requires the paired HTTPS gateway and a running v3.11 Mac app. While visible, the screen refreshes every 10 seconds after the initial samples. The Mac stops extra sampling after 20 seconds without a request. Device labels show types instead of personal names.
+
+This directory contains SwiftUI source files for four Xcode targets:
 
 ```text
 Shared/       Models, shared UserDefaults store, HTTP client
-iPhoneApp/    iPhone configuration and sync UI
+iPhoneApp/    iPhone task overview, quota, pairing and sync UI
 WatchApp/     Apple Watch dashboard
 WidgetExtension/ iPhone small and medium Widget
+WatchWidget/  Watch face and Smart Stack widgets
 ```
+
+The iPhone overview opens the task inbox, project list, pending approvals and quota details. The quota ring prioritizes the seven-day window when available. Use the gear button for Mac pairing, notifications and connection diagnostics. On first launch, the Connect Mac card also opens these settings.
+
+The Watch overview puts the task inbox above the quota ring. Open the ring to compare available windows, reset times and usage estimates. Swipe to Today for the token distribution. Pending approvals open a separate command detail with a countdown and controls for that request. On the rectangular watch face widget, a horizontal bar shows the remaining quota, with its percentage, next reset and optional DeepSeek balance.
+
+[v3.11 Watch overview on a 40 mm simulator with demo data](../docs/assets/v3.11.0-watch-overview-40mm.png)
 
 ## Xcode setup
 

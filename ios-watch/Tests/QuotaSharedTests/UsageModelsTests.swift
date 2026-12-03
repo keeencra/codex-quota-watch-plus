@@ -2,6 +2,22 @@ import XCTest
 @testable import QuotaShared
 
 final class UsageModelsTests: XCTestCase {
+    func testMacStatusKeepsMissingReadingsAndDistinguishesSimilarDevices() throws {
+        let status = try JSONDecoder().decode(MacStatus.self, from: Data("""
+        {"wirelessStatus":"","devices":[
+          {"symbol":"keyboard","percent":0,"parts":{}},
+          {"symbol":"earbuds","percent":58,"parts":{"充电盒":91,"左耳":58}},
+          {"symbol":"keyboard","parts":{}}
+        ]}
+        """.utf8))
+        XCTAssertNil(status.cpu)
+        XCTAssertEqual(status.devices[0].percent, 0)
+        XCTAssertNil(status.devices[2].percent)
+        XCTAssertEqual(status.title(at: 0), "键盘 1")
+        XCTAssertEqual(status.title(at: 2), "键盘 2")
+        XCTAssertEqual(status.devices[1].detail, "左耳 58% · 充电盒 91%")
+    }
+
     func testWatchSnapshotDecodesCompactPayload() throws {
         let json = """
         {

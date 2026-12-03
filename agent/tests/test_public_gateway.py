@@ -16,6 +16,7 @@ def client(monkeypatch):
 
 def test_gateway_denies_missing_and_incorrect_credentials(client):
     for headers in ({}, {'x-watch-token': 'wrong'}, {'x-watch-token': 'x!' }):
+        assert client.get('/mac-status', headers=headers).status_code == 401
         response = client.get('/watch', headers=headers)
         assert response.status_code == 401
         assert response.headers['cache-control'] == 'no-store'

@@ -7,6 +7,8 @@ from typing import Annotated
 import asyncio
 import json
 import re
+import socket
+from pathlib import Path
 
 import httpx
 import uvicorn
@@ -35,6 +37,22 @@ async def prevent_caching(request, call_next):
 @app.get("/health")
 async def health():
     return {"ok": True}
+
+
+MONITOR_SOCKET = Path.home() / 'Library/Application Support/CodexQuotaWatch/monitor/status.sock'
+
+
+@app.get('/mac-status', dependencies=[Depends(require_token)])
+def mac_status():
+    # The Mac app serves a single anonymous reading and closes the stream.
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as channel:
+            channel.settimeout(3)
+            channel.connect(str(MONITOR_SOCKET))
+            with channel.makefile('rb') as stream:
+                return json.loads(stream.read(16384))
+    except (OSError, ValueError):
+        raise HTTPException(status_code=503, detail="Mac monitor unavailable") from None
 
 
 def approval_view(row):

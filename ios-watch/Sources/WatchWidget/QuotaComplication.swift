@@ -49,7 +49,7 @@ struct QuotaComplicationView: View {
                 Gauge(value: progress, in: 0...1) { Text("Codex 剩余额度") }
                     .gaugeStyle(.linearCapacity)
                     .labelsHidden()
-                    .tint(progress <= 0.1 ? Color.red : Color.green)
+                    .tint(CompanionPalette.quotaTint(percent: progress * 100, cached: data.cached))
                     .widgetAccentable()
                     .frame(maxWidth: .infinity)
             } else {
@@ -59,10 +59,13 @@ struct QuotaComplicationView: View {
             }
             if data.showsDeepSeek || data.cached {
                 HStack(spacing: 4) {
-                    Text(data.balance)
-                        .font(.system(size: 12, weight: .medium).monospacedDigit())
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.75)
+                    if data.showsDeepSeek {
+                        Text(data.balance)
+                            .font(.system(size: 12, weight: .medium).monospacedDigit())
+                            .foregroundStyle(CompanionPalette.mint)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.75)
+                    }
                     Spacer(minLength: 0)
                     if data.cached {
                         Text("缓存").font(.system(size: 9)).foregroundStyle(.secondary).fixedSize()
@@ -91,7 +94,7 @@ struct QuotaWatchWidget: Widget {
             QuotaComplicationView(entry: entry)
         }
         .configurationDisplayName("码伴 · 额度与余额")
-        .description("Codex 剩余额度进度条与 DeepSeek 余额，适用于表盘中央矩形位置。")
+        .description("Codex 剩余额度进度条、重置时间与 DeepSeek 余额，适用于表盘中央矩形位置。")
         .supportedFamilies([.accessoryRectangular])
     }
 }
@@ -137,8 +140,10 @@ private struct WatchTaskWidget: Widget {
             VStack(alignment: .leading, spacing: 2) {
                 Text("码伴 · 任务").font(.caption2).foregroundStyle(.secondary)
                 if let status = entry.status, status.isCurrent(at: entry.date) {
-                    Text(status.state == .idle ? status.label : "\(status.count) 项\(status.label)")
-                        .font(.headline)
+                    HStack(spacing: 5) {
+                        NeedsYouStatusLight(state: status.state).widgetAccentable()
+                        Text(status.state == .idle ? status.label : "\(status.count) 项\(status.label)").font(.headline)
+                    }
                 } else {
                     Label("等待同步", systemImage: "clock").font(.headline)
                 }
