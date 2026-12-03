@@ -6,6 +6,14 @@ source=(root/'main.swift').read_text().split('let app = NSApplication.shared')[0
 source = '\n'.join(f.read_text() for f in sorted((root/'Sources/Host').glob('*.swift'))) + '\n' + source
 source+=r'''
 let observed = Date(timeIntervalSince1970: 1_800_000_000)
+let soon = observed.addingTimeInterval(3600)
+let cards = ResetCredits(availableCount: 2, expirations: [soon.addingTimeInterval(86400), soon])
+assert(cards.summary(cached: false, now: observed) == ("2 张可用", "最近到期 " + QuotaTimestamp.label(soon)))
+assert(cards.summary(cached: true, now: observed).count == "缓存 2 张")
+assert(cards.summary(cached: false, now: soon).expiry == "到期记录待刷新")
+assert(ResetCredits(availableCount: 0, expirations: []).summary(cached: false) == ("0 张可用", ""))
+assert(ResetCredits(availableCount: 1, expirations: []).summary(cached: false).expiry == "到期时间未知")
+assert(ResetCredits(availableCount: 2, expirations: [soon]).summary(cached: false, now: observed).expiry.hasPrefix("已知最早到期"))
 func forecast(_ remaining: Int, _ resetAfter: Double, age: Double = 0, cached: Bool = false) -> String {
     let window = AccountUsageWindow(remainingPercent: remaining, usedPercent: 100 - remaining, windowLabel: "5小时",
                                     resetsAt: observed.addingTimeInterval(resetAfter), durationMinutes: 300)

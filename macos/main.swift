@@ -43,6 +43,18 @@ struct AccountUsage {
 struct ResetCredits {
     let availableCount: Int
     let expirations: [Date]
+
+    func summary(cached: Bool, now: Date = Date()) -> (count: String, expiry: String) {
+        let earliest = expirations.min()
+        if availableCount > 0, let earliest, earliest <= now {
+            return ("上次 \(availableCount) 张", "到期记录待刷新")
+        }
+        let count = cached ? "缓存 \(availableCount) 张" : "\(availableCount) 张可用"
+        guard availableCount > 0 else { return (count, "") }
+        guard let earliest else { return (count, "到期时间未知") }
+        let prefix = expirations.count < availableCount ? "已知最早到期 " : "最近到期 "
+        return (count, prefix + QuotaTimestamp.label(earliest))
+    }
 }
 
 struct AccountUsageWindow {
@@ -576,8 +588,7 @@ final class AccountUsageReader: NSObject, URLSessionWebSocketDelegate {
     }
 
     private func parseResetCredits(_ object: [String: Any]?) -> ResetCredits? {
-        guard let object else { return nil }
-        let availableCount = object["availableCount"] as? Int ?? 0
+        guard let object, let availableCount = object["availableCount"] as? Int, availableCount >= 0 else { return nil }
         let credits = object["credits"] as? [[String: Any]] ?? []
         let expirations = credits.compactMap { credit -> Date? in
             guard let expiresAt = credit["expiresAt"] as? Double else { return nil }
@@ -705,8 +716,7 @@ final class AccountUsageReader: NSObject, URLSessionWebSocketDelegate {
     }
 
     private func decodeCachedResetCredits(_ object: [String: Any]?) -> ResetCredits? {
-        guard let object else { return nil }
-        let availableCount = object["availableCount"] as? Int ?? 0
+        guard let object, let availableCount = object["availableCount"] as? Int, availableCount >= 0 else { return nil }
         let expirations = (object["expirations"] as? [Double] ?? [])
             .map { Date(timeIntervalSince1970: $0) }
             .sorted()
@@ -1026,6 +1036,7 @@ private final class IslandCard: NSView {
             guard quota.section == .overview else { break }
             values += [data.period, data.cached ? "缓存" : "", data.remaining.map { "剩余 \($0)%" } ?? "额度待同步",
                        data.reset, data.forecast, data.balance.map { "DeepSeek " + $0 } ?? ""]
+            if let credits = quota.creditLabel { values.append(credits) }
         case .performance:
             values += PerformanceChannel.allCases.map { channel in
                 channel.rawValue + " " + (metric(channel.rawValue)?.value ?? "等待采样")
@@ -1648,6 +1659,7 @@ final class QuotaDashboardView: NSView {
                     labels.append(window.forecast(observed: account.lastSuccessAt, now: Date(), cached: snapshot.accountError != nil))
                 }
             }
+            if let creditLabel { labels.append(creditLabel) }
             if let error = snapshot.accountError { labels.append(error) }
             if showsDeepSeek {
                 labels.append("DeepSeek " + (balance?.orderedEntries.map(\.display).joined(separator: "，") ?? balanceError ?? "等待余额"))
@@ -1698,7 +1710,7 @@ final class QuotaDashboardView: NSView {
                 account.append((window.windowLabel + " · 已用 \(window.usedPercent)% / 剩余 \(window.remainingPercent)%", "重置 " + stamp(window.resetsAt)))
             }
             if let credits = usage.resetCredits {
-                account.append(("重置卡", "\(credits.availableCount) 张可用"))
+                account.append(("重置卡", credits.summary(cached: snapshot.accountError != nil).count))
                 for (index, expiry) in credits.expirations.sorted().enumerated() { account.append(("卡 \(index + 1) · 到期", stamp(expiry))) }
             }
         }
@@ -1742,9 +1754,15 @@ final class QuotaDashboardView: NSView {
     }
     private let dailyTableHeight: CGFloat = 228
     private let chartPitch: CGFloat = 145
+    private let creditRowHeight: CGFloat = 36
+    var creditLabel: String? {
+        guard let credits = snapshot.accountUsage?.resetCredits else { return nil }
+        let summary = credits.summary(cached: snapshot.accountError != nil)
+        return "Codex 重置卡 " + summary.count + " " + summary.expiry
+    }
     var contentHeight: CGFloat {
         switch section {
-        case .overview: return balanceHeight + 4
+        case .overview: return balanceHeight + 4 + (snapshot.accountUsage?.resetCredits == nil ? 0 : 8 + creditRowHeight)
         case .daily: return dailyTableHeight + 10 + chartPitch * (showsDeepSeek ? 2 : 1) + 18
         case .account: return accountHeight
         case .tasks: return needsYouCardHeight + 12 + sectionHeight(taskRows)
@@ -1919,6 +1937,9 @@ final class QuotaDashboardView: NSView {
         switch section {
         case .overview:
             drawBalances()
+            if let credits = snapshot.accountUsage?.resetCredits {
+                drawCredits(credits, in: NSRect(x: 4, y: balanceHeight + 10, width: bounds.width - 8, height: creditRowHeight))
+            }
         case .daily:
             drawDailyTable(y: 2)
             drawDailyCharts()
@@ -2026,24 +2047,38 @@ private extension QuotaDashboardView {
             top += 66
         }
         if let credits = snapshot.accountUsage?.resetCredits {
-            let tint = credits.availableCount > 0 ? NSColor(srgbRed: 1, green: 0.81, blue: 0.50, alpha: 1) : muted
-            fillRounded(NSRect(x: 16, y: top, width: width + 8, height: creditHeight), radius: 9,
-                        color: tint.withAlphaComponent(0.09))
-            let ticket = NSImage(systemSymbolName: "ticket.fill", accessibilityDescription: nil)?
-                .withSymbolConfiguration(.init(paletteColors: [tint]))
-            ticket?.draw(in: NSRect(x: 26, y: top + 12, width: 17, height: 12), from: .zero, operation: .sourceOver,
-                         fraction: 1, respectFlipped: true, hints: nil)
-            IslandStyle.label("重置卡 · \(credits.availableCount) 张可用",
-                              in: NSRect(x: 51, y: top + 9, width: width - 162, height: 19),
-                              size: 12, color: tint, weight: .semibold)
-            for (index, expiry) in credits.expirations.sorted().enumerated() {
-                IslandStyle.label(stamp(expiry) + " 到期",
-                                  in: NSRect(x: bounds.width - 150, y: top + 10 + CGFloat(index) * 20, width: 123, height: 17),
-                                  size: 11, color: ink, alignment: .right, digits: true)
-            }
+            drawCredits(credits, in: NSRect(x: 16, y: top, width: width + 8, height: creditHeight))
             top += creditHeight
         }
         if let codexMessage { _ = wrapped(codexMessage, y: top + 6, size: 11, color: cached ? .systemOrange : muted) }
+    }
+
+    func drawCredits(_ credits: ResetCredits, in box: NSRect) {
+        let summary = credits.summary(cached: snapshot.accountError != nil)
+        let tint = credits.availableCount > 0 ? NSColor(srgbRed: 1, green: 0.81, blue: 0.50, alpha: 1) : muted
+        let dates: [String]
+        if section == .overview {
+            IslandStyle.tile(box, color: tint)
+            dates = [summary.expiry]
+        } else {
+            fillRounded(box, radius: 9, color: tint.withAlphaComponent(0.09))
+            dates = credits.expirations.sorted().map { stamp($0) + " 到期" }
+        }
+        let ticket = NSImage(systemSymbolName: "ticket.fill", accessibilityDescription: nil)?
+            .withSymbolConfiguration(.init(paletteColors: [tint]))
+        ticket?.draw(in: NSRect(x: box.minX + 12, y: box.minY + 12, width: 17, height: 12),
+                     from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
+        let title = section == .overview ? "Codex 重置卡" : "重置卡"
+        let dateWidth: CGFloat = section == .overview ? 148 : 123
+        let dateX = box.maxX - 12 - dateWidth
+        let titleX = box.minX + 36
+        IslandStyle.label(title + " · " + summary.count,
+                          in: NSRect(x: titleX, y: box.minY + 9, width: dateX - titleX - 4, height: 19),
+                          size: 12, color: tint, weight: .semibold)
+        for (index, date) in dates.enumerated() {
+            IslandStyle.label(date, in: NSRect(x: dateX, y: box.minY + 10 + CGFloat(index) * 20, width: dateWidth, height: 17),
+                              size: 11, color: ink, alignment: .right, digits: true)
+        }
     }
 
     func drawWallet(y: CGFloat) {
@@ -2151,6 +2186,7 @@ final class QuotaPanelController: NSViewController {
     var onContentChange: (() -> Void)?
     private let controlsHeight: CGFloat = 76
     var preferredHeight: CGFloat { controlsHeight + (dashboard?.frame.height ?? 135) }
+    var creditLabel: String? { dashboard?.creditLabel }
 
     func resize(width: CGFloat, height: CGFloat) {
         let size = NSSize(width: width, height: height)
