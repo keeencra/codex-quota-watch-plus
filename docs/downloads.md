@@ -1,6 +1,8 @@
 # 所有版本下载
 
-当前稳定版本 **v3.11.0 · 小更新稳定版 · 第 31 次迭代**。Mac 顶部灵动岛支持多屏，iPhone 与 Apple Watch 可查看 Mac 系统性能和设备电量。各版本均提供完整源码，包括 Mac 显示端、服务、手机与手表 App 和部署文档。
+当前正式版本 **码伴 4.0（v4.0.0）· 大更新正式版 · 第 32 次迭代**。提供 Apple 芯片与 Intel 双架构通用 Mac 安装包（`CodeCompanion-v4.0.0-universal.dmg`，`8,767,333` 字节，SHA-256 `bd4f3cc08338e5a424c39ed026665e553e09b592fdefffd7ba7311b8ce412b99`）：[GitHub Release 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.0.0/CodeCompanion-v4.0.0-universal.dmg) · [夸克网盘高速下载（含说明与介绍视频）](https://pan.quark.cn/s/0ecb55591729)（https://pan.quark.cn/s/0ecb55591729）。码伴 4.0 仅分发编译后的通用 Mac 客户端二进制包，不公开分发 4.0 源码。
+
+历史开源版本最新归档为 **v3.11.0 · 小更新稳定版 · 第 31 次迭代**，v0.1.0～v3.11.0 各历史版本继续保留原有固定源码下载入口。
 
 重大升级才升第一位；常规功能与局部改进升第二位，Bug 修复升第三位；日志、介绍与配图等文档修改不升版本。历史有效版本不改号或下载内容。[查看版本规则](versioning.md)。
 
@@ -8,8 +10,9 @@
 
 ## 下载入口
 
-| 版本 | 更新类型 | 主要变化 | 源码 ZIP | 对应代码 |
+| 版本 | 更新类型 | 主要变化 | 安装包／源码 | 对应页面 |
 | --- | --- | --- | --- | --- |
+| **码伴 4.0（v4.0.0）** | 大更新正式版 | Mac 通用 DMG 安装包、四模型额度与重置预报、四款桌面组件、多 AI 状态联动吉祥物与竖向侧栏 | [下载 DMG](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.0.0/CodeCompanion-v4.0.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.0.0) |
 | **v3.11.0** | 小更新稳定版 | Mac 灵动岛与三端设备监测 | [下载 ZIP](https://github.com/keeencra/codex-quota-watch-plus/archive/refs/tags/v3.11.0.zip) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v3.11.0) |
 | **v3.10.0** | 小更新稳定版 | iPhone 额度续航估算与完整窗口列表 | [下载 ZIP](https://github.com/keeencra/codex-quota-watch-plus/archive/refs/tags/v3.10.0.zip) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v3.10.0) |
 | **v3.9.0** | 小更新稳定版 | Apple Watch 智能叠放任务卡 | [下载 ZIP](https://github.com/keeencra/codex-quota-watch-plus/archive/refs/tags/v3.9.0.zip) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v3.9.0) |
