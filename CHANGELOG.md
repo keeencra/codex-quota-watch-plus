@@ -2,6 +2,39 @@
 
 产品发布相对**上一次公开版本**记录变化；仅日志、介绍、配图或维护文档的更新合并到所属版本，不分配新版本号。当前版本见 [VERSION](VERSION)；版本号用于仓库迭代记录，与 App 构建号和 Python 包版本独立。新增、Bug 修复和改进分开说明；没有变化时明确写「无」。后续维护规范见 [AGENTS.md](AGENTS.md)。
 
+## 码伴 4.1（v4.1.0）· 2026-12-12 · 小更新正式版 · 第 33 次迭代
+
+上一公开版本为 [v4.0.0](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.0.0)。本次为兼容功能与问题修复汇总（按版本规则升次版本）：新增多端 AI 窗口吸附桌宠、强化三端重置与预告时效性提醒、全端统一按北京时间显示重置预告、客户端更新推送直接展示新增内容与 Bug 修复；同步修复 Codex 自动续费误报到期、iPhone 小组件 App Group 失配、非公历日期选择器及过期/已到账重置预告滞留问题。公开渠道继续仅发行纯二进制 Mac 双架构通用安装包（[`CodeCompanion-v4.1.0-universal.dmg`](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.1.0/CodeCompanion-v4.1.0-universal.dmg) · [夸克网盘高速分流](https://pan.quark.cn/s/0ecb55591729)，`9,586,943` 字节，SHA-256 `12bc7b8457d71cfec465852bf25da1c9c1b3b5e010a56af00b873a98ac624e3d`）。
+
+#### 新增内容
+
+- **多 AI 客户端窗口吸附桌宠**：Mac 端新增透明无边框悬浮伴随桌宠，支持在 **Codex、Antigravity、Kimi、DeepSeek Harness** 四个桌面客户端间自由切换或自动跟随，各端独立记忆相对停靠锚点并支持分屏遮挡检测、边缘磁吸、5 套 3D 踢屁股互动表情及独立「桌宠」设置页与右键菜单切换。
+- **三端重置与预告强提醒**：Mac 重置预告、官方已重置、本机恢复及重置卡到账系统通知补充默认提示音（含前台展示），灵动岛横条新增 Antigravity `· 重置预告` / `· 已恢复` 角标；iPhone / Apple Watch 推送链路升级为时效性提醒（Bark `timeSensitive` 可穿透专注模式，ntfy `priority: 4`），正文明确标注北京时间。
+- **全端重置预告固定按北京时间显示**：Mac、iPhone、Apple Watch 与各端小组件/表盘统一按北京时间（UTC+8）格式化重置预告并显式标注「北京时间」，消除太平洋时间/UTC 歧义。
+- **客户端更新推送展示更新明细**：客户端系统更新通知与「关于」更新卡片现直接解析并展示本次正式版的「新增内容」与「Bug 修复」摘要。
+
+以下为 v4.1.0 原生视图离屏渲染，使用演示数据：
+
+<img src="docs/assets/v4.1.0-pet-expressions.png" width="640" alt="v4.1.0 多 AI 客户端窗口吸附桌宠 5 套 3D 互动表情，原生资源离屏渲染">
+
+<img src="docs/assets/v4.1.0-mac-pet-settings.png" width="440" alt="v4.1.0 原生桌宠设置页离屏渲染，展示四端切换、开关与快捷停靠"> <img src="docs/assets/v4.1.0-mac-about-update.png" width="440" alt="v4.1.0 原生关于页更新明细卡片离屏渲染，展示新增内容与 Bug 修复摘要">
+
+#### Bug 修复
+
+- **Codex 自动续费后误报「订阅已到期」**：此前 OpenAI OAuth 刷新不更新旧 `id_token` JWT 中的到期字段；现接入实时 `subscriptions` 接口按账号作用域缓存查询，接口不可用且付费额度正常时抑制旧 JWT 误报，并补齐局域网 `/watch` 透传。
+- **iPhone 桌面小组件显示「等待 Mac 同步额度」**：此前共享模型中 `AppConstants.appGroupID` 与后台刷新任务 ID 硬编码为模板值导致小组件与主 App 容器失配；现动态读取 `Info.plist` 或按签名 Bundle ID 推导并核验实际 App Group 容器权限。
+- **非公历系统区域下订阅到期日选择器显示异常**：在波斯历等非公历系统区域下显式锁定公历（Gregorian），确保订阅到期日选择与展示一致。
+- **过期重置预告与已到账后仍滞留显示「重置预告 / 待核实」**：预告发布后本机已核实额度恢复时，全端立即收口为「重置已到账 · 本机已核实」（小组件/表盘转为非活跃状态不再橙色高亮占屏）；未核实但已过约定时间仅保留 2 小时宽限期，超时自动回退暂无预告，Mac 横条在过期后立即隐藏 `· 重置预告` 角标；同步修复本地验收版 Codex 核实停摆、增强官方全局清零回满识别并过滤后端过期预告推送。
+
+#### 改进
+
+- **三端统一发布与本地落地规范**：明确正式版本统一同步 GitHub、夸克网盘、爱发电三端，且每次客户端推送更新均明确写明新增内容与 Bug 修复。
+
+#### 验证与升级说明
+
+- 本轮已完成 `bash macos/scripts/check.sh`（69 项公开文件检查、全套 Mac 单元测试、0 告警双架构构建与签名/App Group 校验）、`118` 项共享 Swift 测试、`261` 项 Python 后端回归测试，以及本机 Mac、物理 iPhone 与物理 Apple Watch 真机覆盖安装验证；零源码通用 DMG 通过签名、时间戳、`hdiutil verify` 与只读挂载核验。
+- 老用户升级无需手动迁移配置，直接拖入 `/Applications` 覆盖或在「设置 → 关于」点击「更新并重启」即可；首次打开若遇独立开发者签名提示，在「系统设置 → 隐私与安全性」点击「仍要打开」或执行 `xattr -cr "/Applications/码伴.app"`。
+
 ## 码伴 4.0（v4.0.0）· 2026-12-10 · 大更新正式版 · 第 32 次迭代
 
 上一公开版本为 [v3.11.0](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v3.11.0)。本次正式命名为 **码伴 4.0** 并升级主版本：从安装、更新到日常监测的核心使用流程均收敛至开箱即用的 Mac 双架构通用客户端，并将额度监测、公开重置预报、桌面组件与只读任务态势扩展为 **Codex、Antigravity、Kimi、DeepSeek 四模型体系**。本版本起公开渠道仅发行编译后的 Mac 通用二进制安装包（[`CodeCompanion-v4.0.0-universal.dmg`](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.0.0/CodeCompanion-v4.0.0-universal.dmg) · [夸克网盘高速分流](https://pan.quark.cn/s/0ecb55591729)，`8,767,333` 字节，SHA-256 `bd4f3cc08338e5a424c39ed026665e553e09b592fdefffd7ba7311b8ce412b99`），不再公开上传 4.0 客户端及后端源码。以下汇总相对 `v3.11.0` 的全部变化并保留开发阶段演示图。

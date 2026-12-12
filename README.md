@@ -1,10 +1,10 @@
 <div align="center">
 
-> **码伴 4.0 正式版（v4.0.0）** 在 Mac 灵动岛与桌面小组件统一查看 Codex、Antigravity、Kimi 与 DeepSeek 四款 AI 工具的实时额度、多账号重置预报、任务状态、系统性能和设备电量。[下载 Mac 通用安装包（GitHub）](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.0.0/CodeCompanion-v4.0.0-universal.dmg) · [夸克网盘高速下载](https://pan.quark.cn/s/0ecb55591729)
+> **码伴 4.1 正式版（v4.1.0）** 在 Mac 灵动岛与桌面小组件统一查看 Codex、Antigravity、Kimi 与 DeepSeek 四款 AI 工具的实时额度、多账号重置预报、任务状态、系统性能、设备电量与窗口吸附桌宠。[下载 Mac 通用安装包（GitHub）](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.1.0/CodeCompanion-v4.1.0-universal.dmg) · [夸克网盘高速下载](https://pan.quark.cn/s/0ecb55591729)
 
 # 码伴 · CodeCompanion
 
-**当前正式版：码伴 4.0（v4.0.0 · 大更新 · 第 32 次迭代）**。4.0 正式版起发行 Mac 双架构通用 DMG 安装包（不含 4.0 客户端及后端源码；v3.11.0 及更早历史版本归档保留在[所有版本下载](docs/downloads.md)）。[首次打开放行说明](#开始部署) · [查看各版本变化](CHANGELOG.md#版本索引)
+**当前正式版：码伴 4.1（v4.1.0 · 小更新 · 第 33 次迭代）**。4.0 正式版起发行 Mac 双架构通用 DMG 安装包（不含 4.0+ 客户端及后端源码；v3.11.0 及更早历史版本归档保留在[所有版本下载](docs/downloads.md)）。[首次打开放行说明](#开始部署) · [查看各版本变化](CHANGELOG.md#版本索引)
 
 重大升级才升第一位；常规功能与局部改进升第二位，Bug 修复升第三位；日志、介绍与配图等文档修改不升版本。详见[版本规则](docs/versioning.md)。
 
@@ -52,8 +52,9 @@ Mac 服务仍需在线提供数据；外出使用需配置 HTTPS。独立品牌�
 | 桌面随时查看 | Mac 与 iPhone 均从一个「码伴」入口添加小／中／大号组件，显示额度、余额和重置卡信息 |
 | 智能叠放看任务 | 手表任务卡显示优先类别、数量和同步时间，数据过期后显示「等待同步」 |
 | 手表抬腕查看 | 矩形表盘组件显示重置日期、剩余百分比和独立进度条；配置 DeepSeek 后增加余额行；App 查看任务和处理有效审批 |
-| Antigravity（4.0 只读额度与预报） | Mac 横条与 2×2 工作台圆环、CLI 只读无感保活刷新、桌面小组件（Gemini 与第三方模型四窗口）、多账号重置预报及只读任务状态 |
-| 接收任务提醒 | Bark 静音通知、完成提醒带任务名称；已归档历史和积压日志不触发“可能停滞”误报 |
+| 多端窗口吸附桌宠 | Mac 透明悬浮桌宠支持 Codex、Antigravity、Kimi、DeepSeek Harness 四端切换或自动跟随，独立记忆停靠锚点、分屏遮挡检测、边缘磁吸与 5 套 3D 踢屁股互动表情 |
+| 四模型额度与重置预报 | Mac 横条与工作台统一查看 Codex、Antigravity、Kimi、DeepSeek 额度与四款桌面小组件；多账号重置预告全端固定按北京时间（UTC+8）显示，已到账自动收口 |
+| 接收任务与重置提醒 | Bark 静音通知（重置预告升级为时效性提醒穿透专注模式）、ntfy 高优先级提醒，Mac 系统通知附提示音，客户端更新通知直接展示新增内容与 Bug 修复摘要 |
 
 ![锁屏任务状态与过期提示，虚构数据示意图](docs/assets/v3.8.0-live-status.svg)
 
@@ -61,7 +62,7 @@ Mac 服务仍需在线提供数据；外出使用需配置 HTTPS。独立品牌�
 
 ![iPhone 7 天额度的预计用尽时间与缺失窗口说明，虚构数据示意图](docs/assets/v3.10.0-iphone-quota.svg)
 
-**最近更新**　**码伴 4.0（v4.0.0）** 正式发布 Mac 双架构通用 DMG 安装包，扩展为 Codex、Antigravity、Kimi、DeepSeek 四模型额度监测与排序同步、多账号官方重置预报（统一四栏与原帖直达）、套餐档位与订阅到期日提醒、四款三尺寸桌面小组件、四端 AI 状态联动吉祥物与左右停靠竖向侧栏。v3.11.0 加入多屏灵动岛、跨端性能和电量监测；v3.10.0 加入 iPhone 额度续航估算；v3.9.0 加入手表任务卡；v3.8.0 加入 iPhone 锁屏实时活动；v3.7.0 增加手机原聊天续聊与结果审核。[完整变化与验证说明](CHANGELOG.md)
+**最近更新**　**码伴 4.1（v4.1.0）** 新增多 AI 客户端窗口吸附桌宠（支持 Codex、Antigravity、Kimi、DeepSeek Harness 四端切换或自动跟随，内置 5 套 3D 踢屁股互动表情与独立「桌宠」设置页）、强化三端重置与预告时效性提醒、全端统一按北京时间显示重置预告、客户端更新推送直接展示「新增内容」与「Bug 修复」摘要；同步修复 Codex 自动续费误报到期、iPhone 小组件 App Group 容器失配、非公历日期选择器异常及过期/已到账重置预告滞留问题。**码伴 4.0（v4.0.0）** 正式发布 Mac 双架构通用 DMG 安装包，扩展为四模型额度监测、多账号重置预报、四款桌面小组件与竖向侧栏。v3.11.0 加入多屏灵动岛与跨端性能/电量监测；v3.10.0 加入 iPhone 额度续航估算；v3.9.0 加入手表任务卡；v3.8.0 加入 iPhone 锁屏实时活动；v3.7.0 增加手机原聊天续聊与结果审核。[完整变化与验证说明](CHANGELOG.md)
 
 ![手机续聊流程示意，虚构数据](docs/assets/v3.7.0-conversation.svg)
 
@@ -96,6 +97,14 @@ Mac 灵动岛显示待审批数量，展开后可选择事项。手机和手表�
 Mac 显示端兼容 ChatGPT 新旧内置 Codex CLI 路径，每分钟尝试刷新额度；失败时保留旧值并标注“缓存”，不自动推测重置后的百分比。
 
 悬停顶部横条，在 AI 额度页分别查看总览、每日明细、账户详情与任务。切到系统性能可看逐核负载、频率、温度与进程排行。切到无线设备可选最多两台固定到横条。齿轮打开设置，可选择显示屏、毛玻璃和大小。
+
+**码伴 4.1 正式版**　新增多 AI 客户端窗口吸附桌宠（支持 Codex、Antigravity、Kimi、DeepSeek Harness 四端切换或自动跟随、独立记忆锚点、边缘磁吸与 5 套 3D 踢屁股互动表情）；Mac 与 iPhone／Apple Watch 重置预告升级为带提示音／时效性提醒并统一按北京时间（UTC+8）展示、本机核实到账后自动收口；客户端系统更新通知与「设置 → 关于」卡片直接展示本次「新增内容」与「Bug 修复」摘要。以下为 v4.1.0 原生视图离屏渲染，使用演示数据。
+
+<img src="docs/assets/v4.1.0-pet-expressions.png" width="680" alt="码伴 4.1 多 AI 客户端窗口吸附桌宠与 5 套 3D 互动表情，原生资源离屏渲染">
+
+| 「设置 → 桌宠」多端吸附配置 | 「设置 → 关于」更新明细卡片 |
+| --- | --- |
+| <img src="docs/assets/v4.1.0-mac-pet-settings.png" width="380" alt="v4.1.0 原生桌宠设置页离屏渲染，展示四端切换、开关与快捷停靠"> | <img src="docs/assets/v4.1.0-mac-about-update.png" width="380" alt="v4.1.0 原生关于页更新明细卡片离屏渲染，展示新增内容与 Bug 修复摘要"> |
 
 **码伴 4.0 正式版**　AI 额度扩展为 Codex、Antigravity、Kimi 与 DeepSeek 四模型，顺序跟随常驻模块排序动态重排；支持 Codex 与 Antigravity 多账号公开重置预报（统一四栏格式与真实作者原帖直达）、套餐档位与订阅到期日自动提醒、四端 AI 只读任务状态与灵动岛吉祥物主题光环联动、Mac 左右停靠竖向侧栏，以及 Mac 四款三尺寸桌面小组件。性能进度条跟随采样平滑变化。下图为早期双模型阶段 Mac 原生视图离屏渲染，使用虚构数据。
 
@@ -265,22 +274,22 @@ flowchart LR
 
 ## 开始部署
 
-### 码伴 4.0 Mac 通用安装包（推荐直接安装）
+### 码伴 4.1 Mac 通用安装包（推荐直接安装）
 
-- **GitHub Release 下载**：[`CodeCompanion-v4.0.0-universal.dmg`](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.0.0/CodeCompanion-v4.0.0-universal.dmg)（[Release 详情页](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.0.0)）
-- **夸克网盘高速分流（含安装说明与 4.0 完整演示视频）**：[点击打开夸克网盘分享](https://pan.quark.cn/s/0ecb55591729)（https://pan.quark.cn/s/0ecb55591729）
+- **GitHub Release 下载**：[`CodeCompanion-v4.1.0-universal.dmg`](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.1.0/CodeCompanion-v4.1.0-universal.dmg)（[Release 详情页](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.1.0)）
+- **夸克网盘高速分流（含安装说明与介绍视频）**：[点击打开夸克网盘分享](https://pan.quark.cn/s/0ecb55591729)（https://pan.quark.cn/s/0ecb55591729）
 - **支持平台**：Apple 芯片（`arm64`）与 Intel（`x86_64`）双架构通用版；主程序支持 macOS 13.0 起，桌面小组件支持 macOS 14.0 起。
-- **文件大小与 SHA-256**：`8,767,333` 字节 · `bd4f3cc08338e5a424c39ed026665e553e09b592fdefffd7ba7311b8ce412b99`
+- **文件大小与 SHA-256**：`9,586,943` 字节 · `12bc7b8457d71cfec465852bf25da1c9c1b3b5e010a56af00b873a98ac624e3d`
 
 **安装与首次打开说明：**
-1. 打开 `CodeCompanion-v4.0.0-universal.dmg`，将左侧「码伴」拖入右侧「应用程序」文件夹。
+1. 打开 `CodeCompanion-v4.1.0-universal.dmg`，将左侧「码伴」拖入右侧「应用程序」文件夹（老用户直接覆盖或在「设置 → 关于」点击「更新并重启」即可）。
 2. 首次启动时，因当前安装包采用独立开发者签名、未接入 Apple 付费公证，若系统提示「无法验证开发者」，请前往 **系统设置 → 隐私与安全性** 底部点击 **「仍要打开」**，或在终端执行一次 `xattr -cr "/Applications/码伴.app"` 后重新打开即可。
 
 ---
 
 ### 历史开源版本（v3.11.0 及更早版本）部署
 
-下载历史归档源码或查看各版说明，请进入 [所有版本下载](docs/downloads.md)（码伴 4.0 仅分发编译后的 Mac 通用 DMG 安装包，不再公开上传 4.0 源码；以下源码部署步骤适用于 `v3.11.0` 及更早历史版本标签）。
+下载历史归档源码或查看各版说明，请进入 [所有版本下载](docs/downloads.md)（码伴 4.0 及后续版本仅分发编译后的 Mac 通用 DMG 安装包，不再公开上传 4.0+ 源码；以下源码部署步骤适用于 `v3.11.0` 及更早历史版本标签）。
 
 只使用 Mac 面板与桌面组件可按上方 Mac 安装入口配置。以下手机／手表部署需要一台运行 Codex 的 Mac、Xcode 和 iPhone；Apple Watch 可选，没有手表也可完成手机配置。原生 App 需要自行构建和签名，本仓库不提供 App Store 安装包。
 
