@@ -1,5 +1,7 @@
 # 所有版本下载
 
+**拟发布版本 码伴 4.2（v4.2.0）· 2026-12-14 · 小更新正式版 · 第 34 次迭代**。夸克网盘已上传安装包与说明，GitHub 正式版尚未发布。Apple 芯片与 Intel 通用包，`CodeCompanion-v4.2.0-universal.dmg` · `9,592,417` 字节 · SHA-256 `e0814001a6619b4c4a52488c07328dde3d9340cb1763496370ade3fdfb04bb59`。
+
 当前正式版本 **码伴 4.1（v4.1.0）· 小更新正式版 · 第 33 次迭代**。提供 Apple 芯片与 Intel 双架构通用 Mac 安装包（`CodeCompanion-v4.1.0-universal.dmg`，`9,586,943` 字节，SHA-256 `12bc7b8457d71cfec465852bf25da1c9c1b3b5e010a56af00b873a98ac624e3d`）：[GitHub Release 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.1.0/CodeCompanion-v4.1.0-universal.dmg) · [夸克网盘高速下载（含说明与介绍视频）](https://pan.quark.cn/s/0ecb55591729)（https://pan.quark.cn/s/0ecb55591729）。码伴 4.0 及后续版本仅分发编译后的通用 Mac 客户端二进制包，不公开分发 4.0+ 源码。
 
 历史开源版本最新归档为 **v3.11.0 · 小更新稳定版 · 第 31 次迭代**，v0.1.0～v3.11.0 各历史版本继续保留原有固定源码下载入口。
@@ -12,6 +14,7 @@
 
 | 版本 | 更新类型 | 主要变化 | 安装包／源码 | 对应页面 |
 | --- | --- | --- | --- | --- |
+| **码伴 4.2（v4.2.0）** | 小更新正式版（待发布） | iPad 工作台、计划时间与周额度恢复核实 | [DMG 预定地址](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.2.0/CodeCompanion-v4.2.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [拟发布页面](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.2.0) |
 | **码伴 4.1（v4.1.0）** | 小更新正式版 | 四端 AI 窗口吸附桌宠、三端重置强提醒与北京时间统一、更新推送明细，修复续费误报到期/小组件失配/过期预告滞留 | [下载 DMG](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.1.0/CodeCompanion-v4.1.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.1.0) |
 | **码伴 4.0（v4.0.0）** | 大更新正式版 | Mac 通用 DMG 安装包、四模型额度与重置预报、四款桌面组件、多 AI 状态联动吉祥物与竖向侧栏 | [下载 DMG](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.0.0/CodeCompanion-v4.0.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.0.0) |
 | **v3.11.0** | 小更新稳定版 | Mac 灵动岛与三端设备监测 | [下载 ZIP](https://github.com/keeencra/codex-quota-watch-plus/archive/refs/tags/v3.11.0.zip) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v3.11.0) |
