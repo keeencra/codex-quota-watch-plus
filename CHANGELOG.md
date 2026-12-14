@@ -4,7 +4,7 @@
 
 ## 码伴 4.2（v4.2.0）· 2026-12-14 · 小更新正式版 · 第 34 次迭代
 
-夸克网盘已上传安装包与说明，GitHub 正式版尚未发布。相比 [v4.1.0](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.1.0)（主页提交 [d700229](https://github.com/keeencra/codex-quota-watch-plus/commit/d700229cc62eea2e8869416fcb6b6b6e40eb5c1d)），本次增加兼容的局域网看板并修复额度核实问题，按小更新升次版本。
+相比 [v4.1.0](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.1.0)（主页提交 [d700229](https://github.com/keeencra/codex-quota-watch-plus/commit/d700229cc62eea2e8869416fcb6b6b6e40eb5c1d)），本次增加兼容的局域网看板并修复额度核实问题，按小更新升次版本。公开渠道继续仅发行纯二进制 Mac 双架构通用安装包（[`CodeCompanion-v4.2.0-universal.dmg`](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.2.0/CodeCompanion-v4.2.0-universal.dmg) · [夸克网盘高速分流](https://pan.quark.cn/s/0ecb55591729)，`9,592,417` 字节，SHA-256 `e0814001a6619b4c4a52488c07328dde3d9340cb1763496370ade3fdfb04bb59`）。
 
 #### 新增内容
 
@@ -984,7 +984,7 @@ Apple Watch 智能叠放新增「码伴 · 任务状态」。卡片显示最高�
 
 | 迭代 | 项目版本 | 更新类型 | 日期 | 主要变化 |
 | --- | --- | --- | --- | --- |
-| 34（拟） | v4.2.0 | 小更新正式版（待发布） | 2026-12-14 | iPad 只读工作台、计划时间说明、周额度恢复补记 |
+| 34 | v4.2.0 | 小更新正式版 | 2026-12-14 | iPad 只读工作台、计划时间说明、周额度恢复补记 |
 | 33 | v4.1.0 | 小更新正式版 | 2026-12-12 | 吸附桌宠、重置提醒与更新明细 |
 | 32 | v4.0.0 | 大更新正式版 | 2026-12-10 | 码伴 4.0：Mac 通用 DMG 安装包、四模型额度与重置预报、四款桌面小组件及多 AI 状态联动 |
 | 31 | v3.11.0 | 小更新稳定版 | 2026-12-03 | Mac 多屏灵动岛与三端设备监测 |

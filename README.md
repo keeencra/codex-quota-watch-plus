@@ -1,10 +1,10 @@
 <div align="center">
 
-> **码伴 4.2（v4.2.0，待发布）** 新增 iPad 局域网只读工作台，补充计划重置时间，修复 Mac 漏记周额度恢复。当前公开下载请查看 [GitHub 正式版](https://github.com/keeencra/codex-quota-watch-plus/releases/latest) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729)。
+> **码伴 4.2 正式版（v4.2.0）** 新增 iPad 局域网只读工作台，补充计划重置时间，修复 Mac 漏记周额度恢复。[下载 Mac 通用安装包（GitHub）](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.2.0/CodeCompanion-v4.2.0-universal.dmg) · [夸克网盘高速下载](https://pan.quark.cn/s/0ecb55591729)
 
 # 码伴 · CodeCompanion
 
-**拟发布：码伴 4.2（v4.2.0 · 小更新 · 第 34 次迭代）**。**当前正式版：码伴 4.1（v4.1.0 · 小更新 · 第 33 次迭代）**。4.0 正式版起发行 Mac 双架构通用 DMG 安装包（不含 4.0+ 客户端及后端源码；v3.11.0 及更早历史版本归档保留在[所有版本下载](docs/downloads.md)）。[首次打开放行说明](#开始部署) · [查看各版本变化](CHANGELOG.md#版本索引)
+**当前正式版：码伴 4.2（v4.2.0 · 小更新 · 第 34 次迭代）**。4.0 正式版起发行 Mac 双架构通用 DMG 安装包（不含 4.0+ 客户端及后端源码；v3.11.0 及更早历史版本归档保留在[所有版本下载](docs/downloads.md)）。[首次打开放行说明](#开始部署) · [查看各版本变化](CHANGELOG.md#版本索引)
 
 重大升级才升第一位；常规功能与局部改进升第二位，Bug 修复升第三位；日志、介绍与配图等文档修改不升版本。详见[版本规则](docs/versioning.md)。
 
@@ -285,11 +285,14 @@ flowchart LR
 
 ## 开始部署
 
-### 码伴 4.2 Mac 通用安装包（待发布）
+### 码伴 4.2 Mac 通用安装包（推荐直接安装）
 
-`CodeCompanion-v4.2.0-universal.dmg` · `9,592,417` 字节 · SHA-256 `e0814001a6619b4c4a52488c07328dde3d9340cb1763496370ade3fdfb04bb59`
+- **GitHub Release 下载**：[`CodeCompanion-v4.2.0-universal.dmg`](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.2.0/CodeCompanion-v4.2.0-universal.dmg)（[Release 详情页](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.2.0)）
+- **夸克网盘高速分流（含安装说明与介绍视频）**：[点击打开夸克网盘分享](https://pan.quark.cn/s/0ecb55591729)（https://pan.quark.cn/s/0ecb55591729）
+- **支持平台**：Apple 芯片（`arm64`）与 Intel（`x86_64`）双架构通用版；主程序支持 macOS 13.0 起，桌面小组件支持 macOS 14.0 起。
+- **文件大小与 SHA-256**：`9,592,417` 字节 · `e0814001a6619b4c4a52488c07328dde3d9340cb1763496370ade3fdfb04bb59`
 
-[夸克网盘](https://pan.quark.cn/s/0ecb55591729) 已上传 Apple 芯片与 Intel 通用包。[GitHub Release 预定页面](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.2.0) 尚未发布。主程序支持 macOS 13 及以上，桌面小组件需 macOS 14 及以上。核对文件大小和 SHA-256 后打开 DMG，将「码伴」拖入「应用程序」。升级前退出旧版，再替换应用。此包采用个人开发签名，未获 Apple 公证，系统可能阻止首次打开。
+核对文件大小和 SHA-256 后打开 DMG，将「码伴」拖入「应用程序」。升级前退出旧版，再替换应用。此包采用个人开发签名，未获 Apple 公证，系统可能阻止首次打开。
 
 ### 码伴 4.1 Mac 通用安装包（推荐直接安装）
 
