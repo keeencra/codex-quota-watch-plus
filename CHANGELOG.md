@@ -2,6 +2,48 @@
 
 产品发布相对**上一次公开版本**记录变化；仅日志、介绍、配图或维护文档的更新合并到所属版本，不分配新版本号。当前版本见 [VERSION](VERSION)；版本号用于仓库迭代记录，与 App 构建号和 Python 包版本独立。新增、Bug 修复和改进分开说明；没有变化时明确写「无」。后续维护规范见 [AGENTS.md](AGENTS.md)。
 
+## 码伴 4.2.1（v4.2.1）· 2026-12-14 · 小更新正式版 · 第 35 次迭代
+
+相比 [v4.2.0](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.2.0)（[上一版主页提交 a603bdc](https://github.com/keeencra/codex-quota-watch-plus/commit/a603bdcc22508bf247b27b90be9befb5ba226aa7)），本次扩展兼容功能并修复显示问题，按小更新发布，版本号由所有者指定为 `4.2.1`。
+
+### 新增内容
+
+- **Mac 内置 iPad 工作台和离线连接教程**。在「设置 → 通用 → iPad 工作台」开启看板，同一可信 Wi-Fi 下用 iPad 相机扫码，在 Safari 打开即可导入令牌。也可查看局域网地址、复制配对链接、本机预览或重置令牌。离线教程分为准备、连接、主屏幕与常亮、安全与排查四页。
+
+  Mac 随包提供基于 NWListener 的局域网只读服务和完整网页资源，无需另装 Python 或运行脚本。端口占用时自动换端口，独立令牌文件权限为 `0600`。看板仅展示任务状态与计数，隐藏标题、项目名、路径和私人设备名。
+
+- **六套主题在 Mac、iPhone 和 Apple Watch 双向同步**。参考 Obsidian 社区的经典配色，可选码伴经典、黑曜石（Obsidian）、摩卡丝绒（Catppuccin Mocha）、北欧极光（Nord）、复古暖炭（Gruvbox）和纸墨晨光（Flexoki Paper）。
+
+  主题覆盖 Mac 灵动岛横条与材质、展开工作台、设置和 4 款桌面小组件，iPhone 主 App、5 款桌面或锁屏小组件与锁屏实时活动，以及 Apple Watch 主 App、表盘复杂功能和智能叠放。iPad 看板跟随显示。离线修改先在本机生效，重连自动补传，冲突时以时间戳较新的选择为准（LWW）。
+
+- **四款 AI 统一展示近 7 天每日 token 和合计**。Mac 展开工作台和 iPad 看板均可查看 Codex、Antigravity、Kimi、DeepSeek 的「近 7 天 · 每日 token」柱状图。Antigravity 从本地 `transcript.jsonl`、Kimi 从本地 `wire.jsonl` 的 `usage.record` 汇总每日增量。各图独立刻度，DeepSeek 仅统计本机工具记录。
+
+### Bug 修复
+
+- **Codex 单窗口套餐在 Mac 灵动岛横条恢复额度圆环**。此前只有存在 5 小时窗口才绘制外圈，导致仅有 7 天窗口的套餐（如 `prolite`）看不到圆环。现在缺少 5 小时窗口时按主窗口剩余比例绘制，与 Antigravity、Kimi 的显示方式一致。
+
+### 改进
+
+此前需要单独启动看板服务 → 现在可在 Mac 设置中开启并扫码连接。四个用量页面统一了日期、每日读数和七日合计的位置。
+
+v4.2.1 Mac 原生视图离屏渲染，使用虚构演示数据。
+
+![设置 → 通用中的 iPad 工作台与离线教程](docs/assets/v4.2.1-ipad-settings-guide.png)
+
+![六套主题原生色卡](docs/assets/v4.2.1-themes-showcase.png)
+
+![黑曜石主题下四款 AI 的每日用量与七日合计](docs/assets/v4.2.1-daily-tokens-4models.png)
+
+### 验证与升级说明
+
+Mac 检查、122 项 Swift 测试、44 项 Python 测试与公开文件检查通过。DMG 已校验并只读挂载，主程序与组件均含 arm64 和 x86_64，严格验签通过。包内含 5 个 iPad 看板资源，无 MobileSource.zip。本轮未实测三端双向同步或实体 iPad。
+
+[GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.2.1/CodeCompanion-v4.2.1-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) · `CodeCompanion-v4.2.1-universal.dmg`（11,009,631 字节，SHA-256 `5cf61e1517cff34941327ba839804f7098bdf4aec68b51ab379a361fb69da202`）
+
+支持 Apple 芯片和 Intel Mac，主程序要求 macOS 13 或以上，桌面小组件要求 macOS 14 或以上。先核对文件大小和 SHA-256，退出旧版，打开 DMG，将「码伴」拖入「应用程序」，升级时替换旧版。此包使用个人开发签名，未经 Apple 公证。若首次启动被拦截，请确认下载来源与校验值后，在「系统设置 → 隐私与安全性」中选择「仍要打开」。
+
+本包只提供 Mac 通用二进制客户端，不含移动端源码或安装包。跨端同步需配合支持主题同步的 iPhone 和 Apple Watch 版本。使用 iPad 时保持 Mac 唤醒并运行码伴，配对链接请勿外传。
+
 ## 码伴 4.2（v4.2.0）· 2026-12-14 · 小更新正式版 · 第 34 次迭代
 
 相比 [v4.1.0](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.1.0)（主页提交 [d700229](https://github.com/keeencra/codex-quota-watch-plus/commit/d700229cc62eea2e8869416fcb6b6b6e40eb5c1d)），本次增加兼容的局域网看板并修复额度核实问题，按小更新升次版本。公开渠道继续仅发行纯二进制 Mac 双架构通用安装包（[`CodeCompanion-v4.2.0-universal.dmg`](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.2.0/CodeCompanion-v4.2.0-universal.dmg) · [夸克网盘高速分流](https://pan.quark.cn/s/0ecb55591729)，`9,592,417` 字节，SHA-256 `e0814001a6619b4c4a52488c07328dde3d9340cb1763496370ade3fdfb04bb59`）。
@@ -984,6 +1026,7 @@ Apple Watch 智能叠放新增「码伴 · 任务状态」。卡片显示最高�
 
 | 迭代 | 项目版本 | 更新类型 | 日期 | 主要变化 |
 | --- | --- | --- | --- | --- |
+| 35 | v4.2.1 | 小更新正式版 | 2026-12-14 | 内置 iPad 服务与教程、六主题同步、四款 AI 每日用量、单窗口圆环修复 |
 | 34 | v4.2.0 | 小更新正式版 | 2026-12-14 | iPad 只读工作台、计划时间说明、周额度恢复补记 |
 | 33 | v4.1.0 | 小更新正式版 | 2026-12-12 | 吸附桌宠、重置提醒与更新明细 |
 | 32 | v4.0.0 | 大更新正式版 | 2026-12-10 | 码伴 4.0：Mac 通用 DMG 安装包、四模型额度与重置预报、四款桌面小组件及多 AI 状态联动 |
