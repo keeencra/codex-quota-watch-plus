@@ -1,10 +1,10 @@
 <div align="center">
 
-> **码伴 4.2.1 正式版（v4.2.1）** Mac 内置 iPad 工作台和离线教程，新增六套跨端主题与四款 AI 每日 token 图表，修复 Codex 单窗口套餐的额度圆环缺失。 [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.2.1/CodeCompanion-v4.2.1-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729)
+> **码伴 4.3 正式版（v4.3.0）** Mac 可选择自动安装正式版更新。灵动岛用开口仪表显示系统负载，用完整圆环显示设备电量。 [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.3.0/CodeCompanion-v4.3.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729)
 
 # 码伴 · CodeCompanion
 
-**当前正式版：码伴 4.2.1（v4.2.1 · 小更新 · 第 35 次迭代）**。4.0 正式版起发行 Mac 双架构通用 DMG 安装包（不含 4.0+ 客户端及后端源码；v3.11.0 及更早历史版本归档保留在[所有版本下载](docs/downloads.md)）。[首次打开放行说明](#开始部署) · [查看各版本变化](CHANGELOG.md#版本索引)
+**当前正式版：码伴 4.3（v4.3.0 · 小更新 · 第 36 次迭代）**。4.0 正式版起发行 Mac 双架构通用 DMG 安装包（不含 4.0+ 客户端及后端源码；v3.11.0 及更早历史版本归档保留在[所有版本下载](docs/downloads.md)）。[首次打开放行说明](#开始部署) · [查看各版本变化](CHANGELOG.md#版本索引)
 
 重大升级才升第一位；常规功能与局部改进升第二位，Bug 修复升第三位；日志、介绍与配图等文档修改不升版本。详见[版本规则](docs/versioning.md)。
 
@@ -42,6 +42,7 @@ Mac 服务仍需在线提供数据；外出使用需配置 HTTPS。独立品牌�
 
 | 使用场景 | 当前能力 |
 | --- | --- |
+| Mac 更新 | 在「设置 → 关于」分别管理自动检查和自动安装。自动安装默认关闭，只安装通过签名和公证检查的正式版 |
 | iPad 常驻看板 | 在 Mac「设置 → 通用」开启工作台，扫码查看额度、性能及任务计数，内置四页离线教程 |
 | 切换外观 | Mac、iPhone、Apple Watch 双向同步六套主题，iPad 看板跟随，离线修改重连后补传 |
 | 比较每日用量 | Mac 展开工作台与 iPad 看板显示 Codex、Antigravity、Kimi、DeepSeek 的每日 token 与近七天合计 |
@@ -65,7 +66,7 @@ Mac 服务仍需在线提供数据；外出使用需配置 HTTPS。独立品牌�
 
 ![iPhone 7 天额度的预计用尽时间与缺失窗口说明，虚构数据示意图](docs/assets/v3.10.0-iphone-quota.svg)
 
-**最近更新**　码伴 4.2.1 已正式发布。Mac 内置 iPad 工作台和离线教程，新增六套跨端主题与四款 AI 每日 token 图表，修复 Codex 单窗口套餐的额度圆环缺失。 [完整更新日志](CHANGELOG.md)
+**最近更新**　Mac 可选择自动安装正式版更新。灵动岛用开口仪表显示系统负载，用完整圆环显示设备电量。 修复 Antigravity 双环内标志偏移，以及电量读数未传给圆环的问题。[完整更新日志](CHANGELOG.md)
 
 ![手机续聊流程示意，虚构数据](docs/assets/v3.7.0-conversation.svg)
 
@@ -130,6 +131,28 @@ Mac 和 iPhone 均通过一个 **码伴** 入口添加小号／中号／大号�
 | <img src="docs/assets/v3.2.0-widget-small-plus.png" width="200" alt="小号组件，v3.2.0 原生离屏渲染、虚构数据"> | <img src="docs/assets/v3.2.0-widget-medium.png" width="320" alt="中号组件，v3.2.0 原生离屏渲染、虚构数据"> | <img src="docs/assets/v3.2.0-widget-large-pro.png" width="300" alt="大号组件额度、重置卡倒计时和余额，v3.2.0 原生离屏渲染、虚构数据"> |
 
 以上为本项目 SwiftUI 视图离屏渲染及虚构数据；v3.3.2 沿用这套组件布局，实际系统着色效果可能不同。Mac 组件显示近期任务用量，手机组件显示今日用量，采样口径不同；灵动岛每日统计另行展示。[添加方法、刷新与其他场景](docs/widgets.md)
+
+## 码伴 4.3 更新详情
+
+### 新增内容
+
+在 Mac「设置 → 关于」中，自动检查默认开启，自动安装默认关闭。打开「发现新版本后自动下载并安装更新」，码伴会在发现新版后下载，校验 SHA-256、签名和公证，通过后安装并重启。也可从「设置 → 通用」切换自动更新。
+
+v4.3.0 · Mac 原生离屏渲染，使用虚构演示数据。
+
+![设置 → 关于，默认开启自动检查、关闭自动安装](docs/assets/v4.3.0-auto-update-settings.png)
+
+### Bug 修复
+
+- 灵动岛里，Antigravity 标志原先偏离双环中心，现已调整绘制位置，使标志居中。
+- MacBook 或无线外设有电量读数时，横条原先可能因缺少进度值而画不出相应电量。现在圆环按剩余百分比绘制。
+
+### 改进
+
+- CPU、GPU 和内存改用 270° 开口仪表。设备电量改用 360° 圆环，剩余 15% 及以下显示琥珀色，10% 及以下显示红色。
+- Mac 唤醒时会检查是否到了更新检查时间。开启自动安装会同时开启自动检查，关闭自动检查也会关闭自动安装。一次运行中，同一版本和摘要自动安装失败后不再反复尝试，可手动点「检查更新」重试。
+
+![三种主题下的 Antigravity 双环、性能仪表与电量环及四倍特写](docs/assets/v4.3.0-ribbon-icons.png)
 
 ## 码伴 4.2.1 更新详情
 
@@ -308,13 +331,13 @@ flowchart LR
 
 ## 开始部署
 
-### 码伴 4.2.1 Mac 通用安装包（推荐直接安装）
+### 码伴 4.3 Mac 通用安装包（推荐直接安装）
 
-[GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.2.1/CodeCompanion-v4.2.1-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) · [Release 详情](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.2.1)
+[GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.3.0/CodeCompanion-v4.3.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) · [Release 详情](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.3.0)
 
-`CodeCompanion-v4.2.1-universal.dmg`（11,009,631 字节，SHA-256 `5cf61e1517cff34941327ba839804f7098bdf4aec68b51ab379a361fb69da202`）
+`CodeCompanion-v4.3.0-universal.dmg`（11,022,200 字节，SHA-256 `341181de9cc4fc8ac16a2c6411b0bca77ebd96d96f9623d4aac73d8b5e50c88b`）
 
-支持 Apple 芯片和 Intel Mac，主程序要求 macOS 13 或以上，桌面小组件要求 macOS 14 或以上。先核对文件大小和 SHA-256，退出旧版，打开 DMG，将「码伴」拖入「应用程序」，升级时替换旧版。此包使用个人开发签名，未经 Apple 公证。若首次启动被拦截，请确认下载来源与校验值后，在「系统设置 → 隐私与安全性」中选择「仍要打开」。
+支持 Apple 芯片和 Intel Mac，主程序要求 macOS 13 或以上，桌面小组件要求 macOS 14 或以上。先核对文件大小和 SHA-256，退出旧版，打开 DMG，将「码伴」拖入「应用程序」，升级时替换旧版。本包使用个人开发签名，未经 Apple 公证。应用内安装要求通过公证检查，请手动安装本包。若首次启动被拦截，请确认下载来源与校验值后，在「系统设置 → 隐私与安全性」中选择「仍要打开」。
 
 本包只提供 Mac 通用二进制客户端，不含移动端源码或安装包。跨端同步需配合支持主题同步的 iPhone 和 Apple Watch 版本。使用 iPad 时保持 Mac 唤醒并运行码伴，配对链接请勿外传。
 

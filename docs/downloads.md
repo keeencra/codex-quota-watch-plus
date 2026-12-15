@@ -1,10 +1,10 @@
 # 所有版本下载
 
-当前正式版本 **码伴 4.2.1（v4.2.1）· 小更新正式版 · 第 35 次迭代**。Mac 内置 iPad 工作台和离线教程，新增六套跨端主题与四款 AI 每日 token 图表，修复 Codex 单窗口套餐的额度圆环缺失。
+当前正式版本 **码伴 4.3（v4.3.0）· 小更新正式版 · 第 36 次迭代**。Mac 可选择自动安装正式版更新。灵动岛用开口仪表显示系统负载，用完整圆环显示设备电量。
 
-[GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.2.1/CodeCompanion-v4.2.1-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) · `CodeCompanion-v4.2.1-universal.dmg`（11,009,631 字节，SHA-256 `5cf61e1517cff34941327ba839804f7098bdf4aec68b51ab379a361fb69da202`）
+[GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.3.0/CodeCompanion-v4.3.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) · `CodeCompanion-v4.3.0-universal.dmg`（11,022,200 字节，SHA-256 `341181de9cc4fc8ac16a2c6411b0bca77ebd96d96f9623d4aac73d8b5e50c88b`）
 
-支持 Apple 芯片和 Intel Mac，主程序要求 macOS 13 或以上，桌面小组件要求 macOS 14 或以上。先核对文件大小和 SHA-256，退出旧版，打开 DMG，将「码伴」拖入「应用程序」，升级时替换旧版。此包使用个人开发签名，未经 Apple 公证。若首次启动被拦截，请确认下载来源与校验值后，在「系统设置 → 隐私与安全性」中选择「仍要打开」。
+支持 Apple 芯片和 Intel Mac，主程序要求 macOS 13 或以上，桌面小组件要求 macOS 14 或以上。先核对文件大小和 SHA-256，退出旧版，打开 DMG，将「码伴」拖入「应用程序」，升级时替换旧版。本包使用个人开发签名，未经 Apple 公证。应用内安装要求通过公证检查，请手动安装本包。若首次启动被拦截，请确认下载来源与校验值后，在「系统设置 → 隐私与安全性」中选择「仍要打开」。
 
 本包只提供 Mac 通用二进制客户端，不含移动端源码或安装包。跨端同步需配合支持主题同步的 iPhone 和 Apple Watch 版本。使用 iPad 时保持 Mac 唤醒并运行码伴，配对链接请勿外传。
 
@@ -13,6 +13,10 @@
 重大升级才升第一位；常规功能与局部改进升第二位，Bug 修复升第三位；日志、介绍与配图等文档修改不升版本。历史有效版本不改号或下载内容。[查看版本规则](versioning.md)。
 
 文档补图不改动 v2.0.0 原始标签和源码 ZIP；最新图文请查看[当前更新日志](../CHANGELOG.md)。此前误发的文档快照已清理；本次正式 v3.0.0 对应码伴和 DeepSeek 产品更新，曾下载误发包的用户请重新下载。
+
+## 4.3.0 更新详情
+
+自动检查默认开启，自动安装默认关闭。可在 Mac「设置 → 关于」调整，唤醒时也会按间隔检查。修复 Antigravity 双环标志偏移和设备电量进度缺失。详见[图文更新日志](../CHANGELOG.md)。
 
 ## 4.2.1 更新详情
 
@@ -36,6 +40,7 @@
 
 | 版本 | 更新类型 | 主要变化 | 安装包／源码 | 对应页面 |
 | --- | --- | --- | --- | --- |
+| **码伴 4.3（v4.3.0）** | 小更新正式版 | Mac 可选择自动安装正式版更新。灵动岛用开口仪表显示系统负载，用完整圆环显示设备电量。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.3.0/CodeCompanion-v4.3.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.3.0) |
 | **码伴 4.2.1（v4.2.1）** | 小更新正式版 | Mac 内置 iPad 工作台和离线教程，新增六套跨端主题与四款 AI 每日 token 图表，修复 Codex 单窗口套餐的额度圆环缺失。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.2.1/CodeCompanion-v4.2.1-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.2.1) |
 | **码伴 4.2（v4.2.0）** | 小更新正式版 | iPad 工作台、计划时间与周额度恢复核实 | [下载 DMG](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.2.0/CodeCompanion-v4.2.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.2.0) |
 | **码伴 4.1（v4.1.0）** | 小更新正式版 | 四端 AI 窗口吸附桌宠、三端重置强提醒与北京时间统一、更新推送明细，修复续费误报到期/小组件失配/过期预告滞留 | [下载 DMG](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.1.0/CodeCompanion-v4.1.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.1.0) |
