@@ -1,8 +1,8 @@
 # 所有版本下载
 
-当前正式版本 **码伴 4.4（v4.4.0）· 小更新正式版 · 第 37 次迭代**。新增四模型低余量与多 AI 状态边沿提醒、手机与手表四模型近 7 天每日 token 及多模型续航估算、配套服务与 7 天签名健康自检面板、只读待确认摘要及 Antigravity 小组件距重置倒计时，修复桌面小组件单色模式进度条全白显示。
+当前正式版本 **码伴 4.5（v4.5.0）· 小更新正式版 · 第 38 次迭代**。新增 AI 任务智能防休眠护航（Mac 与手机/手表联动）、临期余量智能选模建议与六套主题零隐私 7 日开发战报卡、Mac 全局快捷键与桌宠监工省电引擎、图形化远程推送中心与离线服务一键拉起，以及 Siri / 快捷指令 / 控制中心控件和 Claude Code 本地自动适配，修复移动端小组件与手表表盘单色模式进度条及安装版续签脚本路径问题。
 
-[GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.4.0/CodeCompanion-v4.4.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) · `CodeCompanion-v4.4.0-universal.dmg`（11,299,412 字节，SHA-256 `b7542be76f1ba0d794c5728227b09696942050e8fe7449e8969100c7003b0873`）
+[GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.5.0/CodeCompanion-v4.5.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) · `CodeCompanion-v4.5.0-universal.dmg`（11,758,148 字节，SHA-256 `79a2cffe878987aceb74fbbde7868f194d61d7e8c860ac177400226e080d02f1`）
 
 支持 Apple 芯片和 Intel Mac，主程序要求 macOS 13 或以上，桌面小组件要求 macOS 14 或以上。先核对文件大小和 SHA-256，退出旧版，打开 DMG，将「码伴」拖入「应用程序」，升级时替换旧版。本包使用个人开发签名，未经 Apple 公证。应用内安装要求通过公证检查，请手动安装本包。若首次启动被拦截，请确认下载来源与校验值后，在「系统设置 → 隐私与安全性」中选择「仍要打开」。
 
@@ -13,6 +13,10 @@
 重大升级才升第一位；常规功能与局部改进升第二位，Bug 修复升第三位；日志、介绍与配图等文档修改不升版本。历史有效版本不改号或下载内容。[查看版本规则](versioning.md)。
 
 文档补图不改动 v2.0.0 原始标签和源码 ZIP；最新图文请查看[当前更新日志](../CHANGELOG.md)。此前误发的文档快照已清理；本次正式 v3.0.0 对应码伴和 DeepSeek 产品更新，曾下载误发包的用户请重新下载。
+
+## 4.5.0 更新详情
+
+新增 AI 任务智能防休眠护航（活跃 AI 任务期间阻止 Mac 空闲休眠，空闲满 3 分钟或笔记本离电 `<=20%` 自动释放，支持手机与手表远程切换）、临期余量智能选模建议与六套主题零隐私「7 日 AI 开发战报」高清分享卡、零权限全局快捷键（`⌃⌥M` / `⌃⌥↩`）与悬浮桌宠监工省电态（`⏱ MM:SS` 计时胶囊、完成气泡与 `0/1/12/60fps` 引擎）、免命令行图形化 Bark / ntfy 推送中心与离线服务一键拉起、`<48h` 自动后台静默续签、Siri / 快捷指令 / iOS 18+ 控制中心控件及 Claude Code 本地自动适配（未装自动隐藏），并为 Kimi 小组件补齐距重置倒计时、修复 iPhone 小组件与 Apple Watch 表盘单色/着色模式进度条及安装版续签脚本路径问题。详见[图文更新日志](../CHANGELOG.md)。
 
 ## 4.4.0 更新详情
 
@@ -44,6 +48,7 @@
 
 | 版本 | 更新类型 | 主要变化 | 安装包／源码 | 对应页面 |
 | --- | --- | --- | --- | --- |
+| **码伴 4.5（v4.5.0）** | 小更新正式版 | AI 任务智能防休眠护航、临期选模建议与六主题零隐私 7 日开发战报卡、全局快捷键与桌宠省电监工态、图形化推送中心与离线服务拉起、Siri/控制中心与 Claude Code 自动适配，修复移动端单色组件与安装版续签路径。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.5.0/CodeCompanion-v4.5.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.5.0) |
 | **码伴 4.4（v4.4.0）** | 小更新正式版 | 四模型低余量与多 AI 边沿提醒、手机与手表四模型 7 日每日 token 与续航估算、配套服务与 7 天签名健康自检面板、只读提示摘要、Antigravity 距重置倒计时及单色小组件修复。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.4.0/CodeCompanion-v4.4.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.4.0) |
 | **码伴 4.3（v4.3.0）** | 小更新正式版 | Mac 可选择自动安装正式版更新。灵动岛用开口仪表显示系统负载，用完整圆环显示设备电量。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.3.0/CodeCompanion-v4.3.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.3.0) |
 | **码伴 4.2.1（v4.2.1）** | 小更新正式版 | Mac 内置 iPad 工作台和离线教程，新增六套跨端主题与四款 AI 每日 token 图表，修复 Codex 单窗口套餐的额度圆环缺失。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.2.1/CodeCompanion-v4.2.1-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.2.1) |
