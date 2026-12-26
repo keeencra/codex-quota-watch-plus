@@ -1,16 +1,16 @@
 <div align="center">
 
-> **码伴 4.6 正式版（v4.6.0）** 适配 Kimi 月度与 5 小时双周期及 30 天续航，全端统一升级为「外环短周期 + 内环长周期」同构双环，补齐 Apple Watch 首页智能选模建议与 Mac 内存/磁盘/网络状态、iPhone Codex 今日 Token 三列分项及 iPad 四模型横向胶囊格看板，修复 iPhone 浅色主题卡片白字发虚、Mac 跨标签页顶栏任务状态隐藏与 iPad Safari 15.8 圆环重叠。 [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.6.0/CodeCompanion-v4.6.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729)
+> **码伴 4.7 正式版（v4.7.0）** 新增 iPad 工作台 2×3 六套统一皮肤色卡与 Mac / iPad / iPhone / Apple Watch 四端双向同步、双轮连续官方重置跨波次同屏预告（「今日重置已到账 · 明日 HH:mm 前还有一次重置」）及固定 `:8790` `.local` 双栈配对二维码，修复 iPad 主屏幕图标每次打开重新配对、次轮重置预告被误核销及 Mac Kimi 后台轮询断链停更。 [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.7.0/CodeCompanion-v4.7.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729)
 
 # 码伴 · CodeCompanion
 
-**当前正式版：码伴 4.6（v4.6.0 · 小更新 · 第 39 次迭代）**。4.0 正式版起发行 Mac 双架构通用 DMG 安装包（不含 4.0+ 客户端及后端源码；v3.11.0 及更早历史版本归档保留在[所有版本下载](docs/downloads.md)）。[首次打开放行说明](#开始部署) · [查看各版本变化](CHANGELOG.md#版本索引)
+**当前正式版：码伴 4.7（v4.7.0 · 小更新 · 第 40 次迭代）**。4.0 正式版起发行 Mac 双架构通用 DMG 安装包（不含 4.0+ 客户端及后端源码；v3.11.0 及更早历史版本归档保留在[所有版本下载](docs/downloads.md)）。[首次打开放行说明](#开始部署) · [查看各版本变化](CHANGELOG.md#版本索引)
 
 重大升级才升第一位；常规功能与局部改进升第二位，Bug 修复升第三位；日志、介绍与配图等文档修改不升版本。详见[版本规则](docs/versioning.md)。
 
 ### 桌面看额度，出门看任务。
 
-Mac 灵动岛 · iPad 工作台 · 全端同构双环 · AI 防休眠护航 · 7 日零隐私战报卡 · 全局快捷键 · Siri 与控制中心 · 六套主题 · 四款 AI 每日 token · 远程审批 · 桌面与手表表盘小组件
+Mac 灵动岛 · iPad 工作台 · 四端六套皮肤同步 · 全端同构双环 · 双轮重置同屏预告 · AI 防休眠护航 · 7 日零隐私战报卡 · 全局快捷键 · Siri 与控制中心 · 四款 AI 每日 token · 远程审批 · 桌面与手表表盘小组件
 
 [所有版本下载](docs/downloads.md) · [界面展示](#界面展示) · [开始部署](#开始部署) · [更新日志](CHANGELOG.md) · [功能文档](#功能文档) · [反馈问题](https://github.com/keeencra/codex-quota-watch-plus/issues)
 
@@ -22,7 +22,7 @@ Mac 灵动岛 · iPad 工作台 · 全端同构双环 · AI 防休眠护航 · 7
 
 </div>
 
-**码伴 · CodeCompanion**（原 Codex Quota Watch Plus）是一套连接 Mac、iPhone、Apple Watch 与 iPad 局域网看板的 AI 开发助手。**Mac 显示端可独立使用；配合 iPhone 查看任务、四模型额度及处理审批，Apple Watch 与 iPad 工作台为可选扩展。** 三端通过同一套状态灯与“需要你”收件箱判断何时需要回来处理：Mac 灵动岛横条、小组件与移动端统一采用「外环短周期 + 内环长周期」同构双环，支持活跃 AI 任务智能防休眠护航（手机与手表可远程切换）、临期余量智能选模建议、六套主题零隐私「7 日 AI 开发战报」高清分享卡、零权限全局快捷键与桌宠省电监工态，以及免命令行图形化 Bark / ntfy 推送中心；手机可查看项目与任务、处理支持的命令审批、查看文件变更/选择题与 DeepSeek Harness 脱敏只读摘要、查看 Codex / Antigravity / Kimi / DeepSeek（及本机安装时自动识别的 Claude Code 近 7 天每日 token 与活跃/待授权状态，未安装自动隐藏）的额度与 7 天或 Kimi 30 天月度续航估算、使用桌面与 iOS 18+ 控制中心小组件或通过 Siri / 操作按钮语音速查；搭配手表后可抬腕查看智能选模建议、双列任务总览、Mac 内存/磁盘/网络状态及有效审批，支持圆形双环与中央矩形全彩/单色表盘组件。
+**码伴 · CodeCompanion**（原 Codex Quota Watch Plus）是一套连接 Mac、iPhone、Apple Watch 与 iPad 局域网看板的 AI 开发助手。**Mac 显示端可独立使用；配合 iPhone 查看任务、四模型额度及处理审批，Apple Watch 与 iPad 工作台为可选扩展。** 四端支持双向同步六套深浅主题，并通过同一套状态灯与“需要你”收件箱判断何时需要回来处理：Mac 灵动岛横条、小组件与移动端统一采用「外环短周期 + 内环长周期」同构双环，支持双轮连续官方重置跨波次同屏预告、活跃 AI 任务智能防休眠护航（手机与手表可远程切换）、临期余量智能选模建议、六套主题零隐私「7 日 AI 开发战报」高清分享卡、零权限全局快捷键与桌宠省电监工态，以及免命令行图形化 Bark / ntfy 推送中心；iPad 工作台支持固定 `:8790` `.local` 双栈连接与主屏幕图标永久免重复配对；手机可查看项目与任务、处理支持的命令审批、查看文件变更/选择题与 DeepSeek Harness 脱敏只读摘要、查看 Codex / Antigravity / Kimi / DeepSeek（及本机安装时自动识别的 Claude Code 近 7 天每日 token 与活跃/待授权状态，未安装自动隐藏）的额度与 7 天或 Kimi 30 天月度续航估算、使用桌面与 iOS 18+ 控制中心小组件或通过 Siri / 操作按钮语音速查；搭配手表后可抬腕查看智能选模建议、双列任务总览、Mac 内存/磁盘/网络状态及有效审批，支持圆形双环与中央矩形全彩/单色表盘组件。
 
 Mac 服务仍需在线提供数据；外出使用需配置 HTTPS。独立品牌保留原有开源许可证、版权与上游致谢。
 
@@ -47,8 +47,8 @@ Mac 服务仍需在线提供数据；外出使用需配置 HTTPS。独立品牌�
 | 智能选模与 7 日战报 | Mac、iPad、iPhone 与 Apple Watch 智能提示 12 小时内临期高余量窗口或低余量分流备选模型；支持按 6 套主题离线导出零隐私「7 日 AI 开发战报」PNG |
 | 全局快捷键与桌宠监工 | 免辅助功能权限支持全屏一键呼出工作台（`⌃⌥M`）与直达待确认客户端（`⌃⌥↩`）；悬浮桌宠带任务计时胶囊、完成气泡与 `0/1/12/60fps` 按需省电引擎 |
 | Siri 与控制中心 | iPhone 支持 Siri 语音、快捷指令与操作按钮速查微双环额度卡片、查询待审批任务或切换 Mac 防休眠，并提供 iOS 18+ 控制中心一键刷新控件 |
-| iPad 常驻看板 | 在 Mac「设置 → 通用」开启工作台，四模型统一「左 `1:1` 圆环 + 右文」横向胶囊格，含 Kimi 月度总额与实时倒计时、常驻重置卡/重置预告位及四页离线教程 |
-| 切换外观 | Mac、iPhone、Apple Watch 双向同步六套深浅主题，iPad 看板跟随，离线修改重连后补传 |
+| iPad 常驻看板 | 在 Mac「设置 → 通用」直接扫描固定 `:8790` `.local` 双栈二维码（支持主屏幕图标令牌固化永久免重配与整段链接粘贴），四模型横向胶囊格含 Kimi 月度倒计时、单模型缓存徽章、过点自动强刷与常驻重置位 |
+| 切换外观 | Mac、iPad、iPhone、Apple Watch 四端双向同步六套深浅主题（iPad 提供 2×3 可视化色卡与顶栏一键轮换），离线修改重连后按时间戳（LWW）自动补传 |
 | 比较每日用量 | Mac 展开工作台、iPad 看板、iPhone 与 Apple Watch 显示四款 AI 近 7 天每日 token 与合计；本机安装 Claude Code 时自动识别其 7 日用量与任务状态（未装自动隐藏） |
 | 只在 Mac 使用 | 顶部横条支持单屏或所有屏幕，悬停切换额度、系统性能和无线设备；四模型标签页顶栏常驻显示全局任务状态，均可动态展示本端任务卡片并一键唤起客户端 |
 | 离开电脑看设备 | 手机和手表查看 Mac 性能、内存 `GB` 用量、磁盘与网络状态、电池、蓝牙外设分项电量及远程防休眠护航状态，读数带采样时间 |
@@ -61,7 +61,7 @@ Mac 服务仍需在线提供数据；外出使用需配置 HTTPS。独立品牌�
 | 智能叠放看任务 | 手表任务卡显示优先类别、数量和同步时间，数据过期后显示「等待同步」 |
 | 手表抬腕查看 | 支持圆形同心双环与中央矩形全彩/单色表盘组件；首页直看智能选模建议、并排「运行中 / 待审批」、三模型 `5h` 与双窗重置摘要、Mac 内存/磁盘/网络及防休眠开关 |
 | 多端窗口吸附桌宠 | Mac 透明悬浮桌宠支持四端切换或自动跟随，头顶胶囊显示活跃任务 `⏱ MM:SS` 计时或待处理跳转，右键支持 45 分钟专注防休眠护航 |
-| 四模型额度与重置预报 | Mac 横条同构双环与工作台统一查看 Codex、Antigravity、Kimi、DeepSeek 额度、7 天或 30 天月度续航与四款桌面小组件；多账号重置预告全端固定按北京时间（UTC+8）显示 |
+| 四模型额度与重置预报 | Mac 横条同构双环与工作台统一查看 Codex、Antigravity、Kimi（含后台轮询自愈看门狗）、DeepSeek 额度、续航与四款桌面小组件；支持双轮连续重置跨波次同屏预告（「今日重置已到账 · 明日 HH:mm 前还有一次重置」），全端固定北京时间（UTC+8） |
 | 图形化推送与服务自愈 | 免命令行配置 Bark / ntfy 并一键发送测试推送；支持离线本机服务一键 `launchctl` 拉起、7 天个人签名剩余天数自检及 `<48h` 自动后台静默续签 |
 
 ![锁屏任务状态与过期提示，虚构数据示意图](docs/assets/v3.8.0-live-status.svg)
@@ -70,7 +70,7 @@ Mac 服务仍需在线提供数据；外出使用需配置 HTTPS。独立品牌�
 
 ![iPhone 7 天额度的预计用尽时间与缺失窗口说明，虚构数据示意图](docs/assets/v3.10.0-iphone-quota.svg)
 
-**最近更新**　适配 Kimi 官方月度总额与 5 小时双周期及 30 天续航估算，将 Mac 灵动岛横条、iPhone、Apple Watch 与桌面/表盘小组件统一升级为「外环短周期 + 内环长周期」同构双环，补齐手表首页智能选模建议、双列任务总览与 Mac 内存/磁盘/网络状态，统一 iPhone Codex 详情卡片栈（含今日输入/输出/缓存分项）与 iPad 四模型横向胶囊格看板，并修复 iPhone 浅色主题卡片白字发虚、Kimi 残留失效 7 天占位、Mac 跨标签页顶栏任务状态隐藏及 iPadOS 15.8 Safari 圆环重叠问题。[完整更新日志](CHANGELOG.md)
+**最近更新**　新增 iPad 工作台 2×3 六套统一皮肤色卡选择器与 Mac / iPad / iPhone / Apple Watch 四端双向 LWW 同步、双轮连续官方重置跨波次识别与全端同屏预告（「今日重置已到账 · 明日 HH:mm 前还有一次重置」）、固定 `:8790` `.local` IPv6/IPv4 双栈配对二维码及单模型缓存溯源徽章，并修复 iPad 主屏幕图标每次打开重新配对、单时间戳核销吞掉次日第二轮重置预告、iPad 顶栏按钮误锁极暗模式及 Mac Kimi 后台轮询断链停更问题。[完整更新日志](CHANGELOG.md)
 
 ![手机续聊流程示意，虚构数据](docs/assets/v3.7.0-conversation.svg)
 
@@ -135,6 +135,26 @@ Mac 和 iPhone 均通过一个 **码伴** 入口添加小号／中号／大号�
 | <img src="docs/assets/v3.2.0-widget-small-plus.png" width="200" alt="小号组件，v3.2.0 原生离屏渲染、虚构数据"> | <img src="docs/assets/v3.2.0-widget-medium.png" width="320" alt="中号组件，v3.2.0 原生离屏渲染、虚构数据"> | <img src="docs/assets/v3.2.0-widget-large-pro.png" width="300" alt="大号组件额度、重置卡倒计时和余额，v3.2.0 原生离屏渲染、虚构数据"> |
 
 以上为本项目 SwiftUI 视图离屏渲染及虚构数据；v3.3.2 沿用这套组件布局，实际系统着色效果可能不同。Mac 组件显示近期任务用量，手机组件显示今日用量，采样口径不同；灵动岛每日统计另行展示。[添加方法、刷新与其他场景](docs/widgets.md)
+
+## 码伴 4.7 更新详情
+
+### 新增内容
+
+- **iPad 工作台六套统一皮肤可视化选择与四端（Mac / iPad / iPhone / Apple Watch）双向同步**。iPad 设置弹窗新增 2×3 六款官方皮肤色卡网格（`码伴经典`、`黑曜石`、`摩卡丝绒`、`北欧极光`、`复古暖炭`、`纸墨晨光`）与「与其他端同步皮肤」开关，顶栏 `☾/☀` 按钮升级为一键轮换六套皮肤；双看板服务新增 `X-Board-Token` 严格鉴权的 `POST /api/theme` 接口，切换后即时唤醒 Mac 灵动岛横条与桌面小组件重绘，并与 iPhone、Apple Watch 按时间戳（LWW）双向同步。
+- **双轮连续官方重置跨波次识别与全端同屏并列预告**。当官方连续发布今日与次日两轮额度重置时，iPad、Mac、iPhone、Apple Watch 与桌面/表盘小组件按波次独立核销，同屏高亮提示 **「今日重置已到账 · 明日 HH:mm 前还有一次重置」**（小组件与表盘为「今日已到账 · 明日 HH:mm 前再重置」），保留今日到账核实的同时醒目预告明日具体重置时间。
+- **固定 `:8790` `.local` 双栈配对二维码、过重置点自动强刷与单模型缓存溯源**。Mac「设置 → 通用 → iPad 工作台」在检测到 `:8790` 独立看板在线时直接展示固定 `:8790` `.local` 配对二维码与复制入口；`:8790` 服务默认升级 `IPv6 + IPv4` 双栈监听（路由器换 IP 或切换有线/Wi-Fi 不断联）；iPad 在线时标注单模型 `缓存 MM-DD HH:mm` 徽章并在窗口过点后自动节流触发后台静默强刷。
+
+v4.7.0 · 原生视图离屏渲染，使用虚构演示数据。
+
+![iPad 工作台 2×3 六套统一皮肤色卡选择器与 Mac / iPad / iPhone / Apple Watch 四端双向 LWW 同步](docs/assets/v4.7.0-ipad-themes-and-four-end-sync.png)
+
+### Bug 修复
+
+- **修复 iPad 主屏幕图标（WebClip）每次打开需重新配对、单时间戳核销吞掉次轮重置预告、iPad 顶栏误锁极暗外观及 Mac Kimi 后台轮询停更**。移除 `manifest.json` 写死的 `start_url` 并在已配对态保留只读 `#token=` 片段，结合 `localStorage + SameSite=Strict Cookie + IndexedDB` 三重本地持久化与整段配对链接粘贴提取，根治桌面图标反复弹出配对；按波次区分已到账首轮重置与 `>12h` 未核销次轮预告，恢复次轮 Bark / ntfy 推送与 iPad 预告胶囊完整换行；为 Mac Kimi 补充 Timer 早退重挂、45s 离屏 WebKit 超时看门狗与后台静默强刷联动。
+
+![双轮连续官方重置跨波次识别前后对比，以及 iPad、Mac 与 iPhone / Apple Watch / 小组件同屏并列展示](docs/assets/v4.7.0-dual-wave-reset-forecast.png)
+
+![Mac 设置固定 8790 .local 双栈配对码、iPad 主屏幕图标令牌固化三重持久化与 Kimi 后台轮询自愈](docs/assets/v4.7.0-ipad-local-pairing-and-kimi-healing.png)
 
 ## 码伴 4.6 更新详情
 
@@ -346,7 +366,7 @@ DeepSeek 为可选项，不配置也能使用 Codex 功能。未配置时三端�
 | 任务总览 | 运行中、需关注与待审批数量 | 同样的三项总览 | 汇总已跟踪会话的最新状态 |
 | 任务进展 | 侧栏分区、项目与独立任务、筛选、阶段与事件 | 同步分区层级及任务详情 | Hooks + 增量日志观察，处理旧状态 |
 | 逐项审批 | 查看完整操作、批准或拒绝 | 查看完整操作、批准或拒绝 | 接收支持的请求、检验有效期并返回决定 |
-| 额度监控 | 四款 AI 双环窗口、重置倒计时、7 天或 Kimi 30 天月度续航估算、Codex 今日输入/输出/缓存分项 | 四款 AI 双环首屏 `5h` 摘要、智能选模建议、续航估算与今日用量页 | 灵动岛同构双环与工作台读取本机四款 AI 额度、用量与公开重置预报 |
+| 额度监控 | 四款 AI 双环窗口、双轮重置同屏预告、7 天或 Kimi 30 天月度续航估算、Codex 今日输入/输出/缓存分项 | 四款 AI 双环首屏 `5h` 摘要、双轮重置预告、智能选模建议、续航估算与今日用量页 | 灵动岛同构双环与工作台读取本机四款 AI 额度（含 Kimi 自愈看门狗）、用量与跨波次公开重置预报 |
 | 桌面与控制中心组件 | 小／中／大号与锁屏同心双环（含距重置与单色渲染）及 iOS 18+ 控制中心刷新控件 | 提供圆形同心双环与中央矩形全彩/单色表盘组件，支持纯 Codex 布局 | 本机提供四款三尺寸小组件，支持 Kimi/Antigravity 双环、距重置与单色半透明轨道 |
 | 每日 token 与 7 日战报 | 四款 AI（及已装 Claude Code）近 7 天柱状图 + 6 主题零隐私战报 PNG 分享 | 独立展示近 7 天柱状图与合计（保留今日用量页） | 灵动岛、iPad 看板显示近 7 天趋势，支持 1440×880 零隐私战报导出 |
 | 任务与额度提醒 | Bark 静音/时效性通知，兼容 ntfy，支持低余量与签名临期预警 | 镜像 iPhone 通知 | 图形化 Bark / ntfy 推送中心、一键测试推送、多 AI 边沿与低余量去重 |
@@ -397,11 +417,11 @@ flowchart LR
 
 ## 开始部署
 
-### 码伴 4.6 Mac 通用安装包（推荐直接安装）
+### 码伴 4.7 Mac 通用安装包（推荐直接安装）
 
-[GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.6.0/CodeCompanion-v4.6.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) · [Release 详情](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.6.0)
+[GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.7.0/CodeCompanion-v4.7.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) · [Release 详情](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.7.0)
 
-`CodeCompanion-v4.6.0-universal.dmg`（11,834,519 字节，SHA-256 `e6efcec316acad7d145c73b50ac398dc06a28a90c8c989d25ae91cd937b8645d`）
+`CodeCompanion-v4.7.0-universal.dmg`（11,898,299 字节，SHA-256 `02352d90ecf4e3c9556f84baffd22187e9b062da7582dc5e7d6f648b54de89f3`）
 
 支持 Apple 芯片和 Intel Mac，主程序要求 macOS 13 或以上，桌面小组件要求 macOS 14 或以上。先核对文件大小和 SHA-256，退出旧版，打开 DMG，将「码伴」拖入「应用程序」，升级时替换旧版。本包使用个人开发签名，未经 Apple 公证。应用内安装要求通过公证检查，请手动安装本包。若首次启动被拦截，请确认下载来源与校验值后，在「系统设置 → 隐私与安全性」中选择「仍要打开」。
 

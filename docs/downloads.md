@@ -1,18 +1,22 @@
 # 所有版本下载
 
-当前正式版本 **码伴 4.6（v4.6.0）· 小更新正式版 · 第 39 次迭代**。适配 Kimi 官方月度与 5 小时双周期及 30 天续航估算，将 Mac 灵动岛横条、iPhone、Apple Watch 与桌面/表盘小组件统一升级为「外环短周期 + 内环长周期」同构双环，补齐手表首页智能选模建议与 Mac 内存/磁盘/网络状态、iPhone Codex 今日 Token 三列分项及 iPad 四模型横向胶囊格看板，并修复 iPhone 浅色主题卡片白字发虚、Kimi 残留失效 7 天占位、Mac 跨标签页顶栏任务状态隐藏及 iPadOS 15.8 Safari 圆环重叠问题。
+当前正式版本 **码伴 4.7（v4.7.0）· 小更新正式版 · 第 40 次迭代**。新增 iPad 工作台 2×3 六套统一皮肤色卡选择器与 Mac / iPad / iPhone / Apple Watch 四端双向同步、双轮连续官方重置跨波次识别与全端同屏预告（「今日重置已到账 · 明日 HH:mm 前还有一次重置」）、固定 `:8790` `.local` IPv6/IPv4 双栈配对二维码及单模型缓存溯源徽章，并修复 iPad 主屏幕图标每次打开重新配对、单时间戳核销吞掉次日第二轮重置预告、iPad 顶栏按钮误锁极暗模式及 Mac Kimi 后台轮询断链停更问题。
 
-[GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.6.0/CodeCompanion-v4.6.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) · `CodeCompanion-v4.6.0-universal.dmg`（11,834,519 字节，SHA-256 `e6efcec316acad7d145c73b50ac398dc06a28a90c8c989d25ae91cd937b8645d`）
+[GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.7.0/CodeCompanion-v4.7.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) · `CodeCompanion-v4.7.0-universal.dmg`（11,898,299 字节，SHA-256 `02352d90ecf4e3c9556f84baffd22187e9b062da7582dc5e7d6f648b54de89f3`）
 
 支持 Apple 芯片和 Intel Mac，主程序要求 macOS 13 或以上，桌面小组件要求 macOS 14 或以上。先核对文件大小和 SHA-256，退出旧版，打开 DMG，将「码伴」拖入「应用程序」，升级时替换旧版。本包使用个人开发签名，未经 Apple 公证。应用内安装要求通过公证检查，请手动安装本包。若首次启动被拦截，请确认下载来源与校验值后，在「系统设置 → 隐私与安全性」中选择「仍要打开」。
 
-本包只提供 Mac 通用二进制客户端，不含移动端源码或安装包。跨端同步需配合支持主题同步的 iPhone 和 Apple Watch 版本。使用 iPad 时保持 Mac 唤醒并运行码伴，配对链接请勿外传。
+本包只提供 Mac 通用二进制客户端，不含移动端源码或安装包。跨端同步需配合支持主题同步的 iPhone 和 Apple Watch 版本；iPad 工作台现已支持六套主题双向同步与 `.local` 主屏幕免重复配对。使用 iPad 时保持 Mac 唤醒并运行码伴，配对链接请勿外传。
 
 历史开源版本最新归档为 **v3.11.0 · 小更新稳定版 · 第 31 次迭代**，v0.1.0～v3.11.0 各历史版本继续保留原有固定源码下载入口。
 
 重大升级才升第一位；常规功能与局部改进升第二位，Bug 修复升第三位；日志、介绍与配图等文档修改不升版本。历史有效版本不改号或下载内容。[查看版本规则](versioning.md)。
 
 文档补图不改动 v2.0.0 原始标签和源码 ZIP；最新图文请查看[当前更新日志](../CHANGELOG.md)。此前误发的文档快照已清理；本次正式 v3.0.0 对应码伴和 DeepSeek 产品更新，曾下载误发包的用户请重新下载。
+
+## 4.7.0 更新详情
+
+新增 iPad 工作台 2×3 六套统一皮肤色卡选择器（码伴经典、黑曜石、摩卡丝绒、北欧极光、复古暖炭、纸墨晨光）、同步开关与顶栏一键轮换，通过 `X-Board-Token` 严格鉴权的 `POST /api/theme` 实现 Mac、iPad、iPhone、Apple Watch 四端双向 LWW 同步并即时唤醒 Mac 灵动岛与小组件重绘；升级全端（iPad / Mac / iPhone / Apple Watch / 桌面与表盘小组件 / Bark & ntfy 推送）双轮连续官方重置跨波次核销识别，在今日已到账且存在次轮预告时同屏高亮提示「今日重置已到账 · 明日 HH:mm 前还有一次重置」；Mac「设置 → 通用 → iPad 工作台」支持直接展示固定 `:8790` `.local` 配对二维码，`:8790` 服务默认升级 `IPv6 + IPv4` 双栈监听，iPad 新增单模型 `缓存 MM-DD HH:mm` 徽章与跨重置点自动静默强刷；修复 iPad 主屏幕图标（WebClip）剥离 `#token=` 导致每次打开都要重新配对（支持整段链接粘贴与三重本地持久化）、单时间戳核销吞掉次轮重置预告、iPad 顶栏按钮误锁极暗模式及 Mac Kimi 后台轮询 Timer 早退断链停更问题。详见[图文更新日志](../CHANGELOG.md)。
 
 ## 4.6.0 更新详情
 
@@ -52,6 +56,7 @@
 
 | 版本 | 更新类型 | 主要变化 | 安装包／源码 | 对应页面 |
 | --- | --- | --- | --- | --- |
+| **码伴 4.7（v4.7.0）** | 小更新正式版 | iPad 六套皮肤可视化选择器与四端双向同步、双轮连续重置跨波次同屏预告、固定 `:8790` `.local` 双栈配对与主屏幕图标永久免重配对、Mac Kimi 后台轮询自愈与单模型缓存徽章。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.7.0/CodeCompanion-v4.7.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.7.0) |
 | **码伴 4.6（v4.6.0）** | 小更新正式版 | Kimi 月度与 30 天续航适配、全端同构双环、手表首页智能选模建议与高密度升级、iPhone 浅色主题修复与 Codex 今日 Token 分项卡片栈、iPad 四模型横向胶囊格重构。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.6.0/CodeCompanion-v4.6.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.6.0) |
 | **码伴 4.5（v4.5.0）** | 小更新正式版 | AI 任务智能防休眠护航、临期选模建议与六主题零隐私 7 日开发战报卡、全局快捷键与桌宠省电监工态、图形化推送中心与离线服务拉起、Siri/控制中心与 Claude Code 自动适配，修复移动端单色组件与安装版续签路径。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.5.0/CodeCompanion-v4.5.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.5.0) |
 | **码伴 4.4（v4.4.0）** | 小更新正式版 | 四模型低余量与多 AI 边沿提醒、手机与手表四模型 7 日每日 token 与续航估算、配套服务与 7 天签名健康自检面板、只读提示摘要、Antigravity 距重置倒计时及单色小组件修复。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.4.0/CodeCompanion-v4.4.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.4.0) |
