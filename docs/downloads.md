@@ -1,8 +1,8 @@
 # 所有版本下载
 
-当前正式版本 **码伴 4.8（v4.8.0）· 小更新正式版 · 第 41 次迭代**。AI 额度扩展至五模型（新增 Claude 全链路支持与设置页「已连接/未连接」统一账号工作台），推出码伴桌宠 2.0（8 款 3D 粘土人 AI 拟人角色多动作剧场、点击弹出当前账号额度卡、工作/空闲双对话框随机发言与番茄专注伴侣），新增重置前余量冲刺规划器、项目级多 AI 算力账单、每日预算护栏与早晚报、夜间免打扰、突发掉电告警、Claude Code 远程审批、白名单远程新建 Codex 任务、长任务卡死看门狗安全中断、Cursor/Windsurf 任务观测与四端独立外观开关，修复 Codex 浮动 100% 误核销明日预告与 Kimi/Claude 标题冗余，并完成全链路性能减负（Mac 桌面空闲 CPU 降低约 75%～87%）。
+当前正式版本 **码伴 4.8.1（v4.8.1）· Bug 修复正式版 · 第 42 次迭代**。紧急修复 Mac 客户端 `CodexUsageReader` 读取超长会话标题时触发 `sqlite3` 管道死锁导致额度长期停更的问题（改用系统原生只读 `SQLite3` C API + `O_NONBLOCK` 排空 + `45s` 看门狗自愈）；全量修复 iPad 工作台卡片压扁穿模、7 日战报弹窗全透明叠字、项目进度条隐形与底栏胶囊撑高问题，并重构单窗口 Codex Bento 紧凑版式与四模型「AI 额度」详情页双栏等高齐平布局（完整包含 4.8 五模型额度、8 款 3D AI 拟人桌宠剧场与全链路性能减负）。
 
-[GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.8.0/CodeCompanion-v4.8.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) · `CodeCompanion-v4.8.0-universal.dmg`（16,238,371 字节，SHA-256 `67a80644863ded2ba5360a6e2c011b328459a037dd4b07a3b98f9e4b0480c4f4`）
+[GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.8.1/CodeCompanion-v4.8.1-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) · `CodeCompanion-v4.8.1-universal.dmg`（16,240,667 字节，SHA-256 `107692e69e1075d4dfe4eb624531be03f7fb29182cc8ad19d9d84d5ac8615552`）
 
 支持 Apple 芯片和 Intel Mac，主程序要求 macOS 13 或以上，桌面小组件要求 macOS 14 或以上。先核对文件大小和 SHA-256，退出旧版，打开 DMG，将「码伴」拖入「应用程序」，升级时替换旧版。本包使用个人开发签名，未经 Apple 公证。应用内安装要求通过公证检查，请手动安装本包。若首次启动被拦截，请确认下载来源与校验值后，在「系统设置 → 隐私与安全性」中选择「仍要打开」。
 
@@ -13,6 +13,10 @@
 重大升级才升第一位；常规功能与局部改进升第二位，Bug 修复升第三位；日志、介绍与配图等文档修改不升版本。历史有效版本不改号或下载内容。[查看版本规则](versioning.md)。
 
 文档补图不改动 v2.0.0 原始标签和源码 ZIP；最新图文请查看[当前更新日志](../CHANGELOG.md)。此前误发的文档快照已清理；本次正式 v3.0.0 对应码伴和 DeepSeek 产品更新，曾下载误发包的用户请重新下载。
+
+## 4.8.1 更新详情
+
+本次为针对 `v4.8.0` 的紧急 Bug 修复与 iPad 工作台额度版式改进（无新增功能）：① 彻底根治 Mac 客户端 `CodexUsageReader` 读取超长多行会话标题时写满 `/usr/bin/sqlite3` `16KB` 管道缓冲导致 `quotaRefreshing` 永久死锁停更的问题，改用系统原生只读 `SQLite3` C API（`1500ms` busy timeout + `substr(1, 240)`），同步加固 `AccountUsageReader` 非阻塞排空与 `AppDelegate.refresh()` `45s` 看门狗自愈；② 全量修复 iPad 工作台（`:8790` 与 Mac 内置看板）矮横屏/竖屏卡片压扁穿模、未定义 CSS 变量导致 7 日战报弹窗全透明叠字与项目进度条隐形、底栏防休眠胶囊撑高及标签页裁切问题；③ 将单窗口 Codex（如 `prolite` 仅 `7 天`）重构为左右 Bento 三块结构（大圆环 + 进度条 + 今日 Token + 近 7 日迷你微柱），补齐 Kimi/DeepSeek 底部对齐胶囊，并重构四模型「AI 额度」详情页双栏分配实现 `1024×768` 下 `528px` 左右等高齐平。详见[图文更新日志](../CHANGELOG.md)。
 
 ## 4.8.0 更新详情
 
@@ -60,6 +64,7 @@ AI 额度扩展至五模型（新增 Claude 本机 OAuth 与 `claude.ai` 网页�
 
 | 版本 | 更新类型 | 主要变化 | 安装包／源码 | 对应页面 |
 | --- | --- | --- | --- | --- |
+| **码伴 4.8.1（v4.8.1）** | Bug 修复正式版 | 紧急修复 Mac 端 `sqlite3` 管道死锁导致额度停更（改原生只读 `SQLite3` + `45s` 看门狗）、修复 iPad 端 CSS 变量缺失/卡片压扁穿模与战报弹窗全透明，重构单窗口 Codex Bento 紧凑版式与详情页双栏等高齐平。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.8.1/CodeCompanion-v4.8.1-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.8.1) |
 | **码伴 4.8（v4.8.0）** | 小更新正式版 | 五模型 AI 额度（新增 Claude）与已连接/未连接统一设置工作台、码伴桌宠 2.0（8 款 3D AI 拟人多动作剧场与点击查额度卡）、余量冲刺与项目算力账单、Claude Code 远程审批/白名单建任务/看门狗中断、四端独立外观与全链路性能减负（空闲 CPU 降 75%～87%）。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.8.0/CodeCompanion-v4.8.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.8.0) |
 | **码伴 4.7（v4.7.0）** | 小更新正式版 | iPad 六套皮肤可视化选择器与四端双向同步、双轮连续重置跨波次同屏预告、固定 `:8790` `.local` 双栈配对与主屏幕图标永久免重配对、Mac Kimi 后台轮询自愈与单模型缓存徽章。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.7.0/CodeCompanion-v4.7.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.7.0) |
 | **码伴 4.6（v4.6.0）** | 小更新正式版 | Kimi 月度与 30 天续航适配、全端同构双环、手表首页智能选模建议与高密度升级、iPhone 浅色主题修复与 Codex 今日 Token 分项卡片栈、iPad 四模型横向胶囊格重构。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.6.0/CodeCompanion-v4.6.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.6.0) |

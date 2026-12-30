@@ -1,10 +1,10 @@
 <div align="center">
 
-> **码伴 4.8 正式版（v4.8.0）** AI 额度扩展至五模型（新增 **Claude** 全链路支持与设置页「已连接/未连接」统一账号工作台），推出 **码伴桌宠 2.0（8 款 3D 粘土人 AI 拟人角色多动作剧场、点击弹出当前账号额度卡、工作/空闲双对话框随机发言与番茄专注伴侣）**，新增重置前余量冲刺规划器、项目级多 AI 算力账单、每日预算护栏与定时早晚报、夜间免打扰、突发掉电告警、Claude Code 手机/手表远程审批、白名单远程建任务、卡死看门狗安全中断、Cursor/Windsurf 任务观测与四端独立外观开关；修复 Codex 浮动 100% 误核销明日预告与 Kimi/Claude 标题冗余，并完成全链路性能减负（Mac 空闲 CPU 降幅约 75%～87%）。 [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.8.0/CodeCompanion-v4.8.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729)
+> **码伴 4.8.1 正式版（v4.8.1 · 紧急修复）** 根治 Mac 客户端 `CodexUsageReader` 读取超长会话标题触发 `sqlite3` 管道死锁导致额度停更的问题（改用系统原生只读 `SQLite3` C API + `O_NONBLOCK` 排空 + `45s` 看门狗自愈）；全量修复 iPad 工作台卡片压扁穿模、7 日战报弹窗全透明叠字、项目进度条隐形与底栏胶囊撑高问题，并重构单窗口 Codex **Bento 紧凑三块版式**与四模型「AI 额度」详情页**双栏等高齐平**布局（继承 4.8 五模型额度、8 款 3D AI 拟人桌宠剧场、余量冲刺与项目算力账单及全链路性能减负）。 [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.8.1/CodeCompanion-v4.8.1-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729)
 
 # 码伴 · CodeCompanion
 
-**当前正式版：码伴 4.8（v4.8.0 · 小更新 · 第 41 次迭代）**。4.0 正式版起发行 Mac 双架构通用 DMG 安装包（不含 4.0+ 客户端及后端源码；v3.11.0 及更早历史版本归档保留在[所有版本下载](docs/downloads.md)）。[首次打开放行说明](#开始部署) · [查看各版本变化](CHANGELOG.md#版本索引)
+**当前正式版：码伴 4.8.1（v4.8.1 · Bug 修复 · 第 42 次迭代）**。4.0 正式版起发行 Mac 双架构通用 DMG 安装包（不含 4.0+ 客户端及后端源码；v3.11.0 及更早历史版本归档保留在[所有版本下载](docs/downloads.md)）。[首次打开放行说明](#开始部署) · [查看各版本变化](CHANGELOG.md#版本索引)
 
 重大升级才升第一位；常规功能与局部改进升第二位，Bug 修复升第三位；日志、介绍与配图等文档修改不升版本。详见[版本规则](docs/versioning.md)。
 
@@ -47,7 +47,7 @@ Mac 服务仍需在线提供数据；外出使用需配置 HTTPS。独立品牌�
 | 智能选模与 7 日战报 | Mac、iPad、iPhone 与 Apple Watch 智能提示 12 小时内临期高余量窗口或低余量分流备选模型；支持按 6 套主题离线导出零隐私「7 日 AI 开发战报」PNG |
 | 全局快捷键与 3D AI 桌宠 2.0 | 免辅助功能权限全屏呼出工作台（`⌃⌥M`）与直达待确认客户端（`⌃⌥↩`）；内置 8 款 3D 粘土人桌宠（5 款公认 AI 拟人 + 猫/狗/经典），支持多动作剧场、点击弹出当前账号额度卡、工作/空闲双对话框随机发言、番茄专注钟、自适应追踪与 `0/1/4/12/60fps` 省电引擎 |
 | Siri 与控制中心三件套 | iPhone 支持 Siri 语音、快捷指令与操作按钮速查微双环额度卡片、查询待审批任务或切换 Mac 防休眠；提供 iOS 18+ 控制中心三件套（刷新额度 / 切换 Mac 防休眠 / 待审批直达）与锁屏 Live Activity 深链直达 |
-| iPad 常驻看板 | 在 Mac「设置 → 通用」直接扫描固定 `:8790` `.local` 双栈二维码（支持主屏幕图标令牌固化永久免重配与整段链接粘贴），支持四端皮肤同步、远程防休眠控制、六主题 Canvas 7 日战报卡与 Claude Code 按需趋势展示 |
+| iPad 常驻看板 | 在 Mac「设置 → 通用」直接扫描固定 `:8790` `.local` 双栈二维码（支持主屏幕图标令牌固化永久免重配与整段链接粘贴），支持单窗口 Codex Bento 紧凑排布与四模型详情页双栏等高齐平、四端皮肤同步、远程防休眠控制、六主题 Canvas 7 日战报卡与 Claude Code 按需趋势展示 |
 | 切换外观与单端独立配置 | Mac、iPad、iPhone、Apple Watch 四端双向同步六套深浅主题（LWW），并支持任一端单独关闭同步以保留本端独立外观 |
 | 五模型额度与已连接分区 | 统一管理 Codex、Claude、DeepSeek、Antigravity、Kimi 五款 AI 额度（含 Claude 本机 OAuth 与主站网页、Kimi 原子锁 OAuth 自动续期与 API Key），按「已连接 / 未连接」分区展示并支持最多 5 份多账号档案快切 |
 | 冲刺规划、项目账单与预算护栏 | 提供重置前余量冲刺规划器与四端一键冲刺模式、跨 5 款 AI 的零路径项目级 7 日算力账单排行与匿名 PNG 导出、每日 Token/费用预算护栏（80%/100% 分流）与定时零隐私早晚报 |
@@ -73,7 +73,7 @@ Mac 服务仍需在线提供数据；外出使用需配置 HTTPS。独立品牌�
 
 ![iPhone 7 天额度的预计用尽时间与缺失窗口说明，虚构数据示意图](docs/assets/v3.10.0-iphone-quota.svg)
 
-**最近更新**　AI 额度扩展至五模型（新增 Claude 全链路支持与设置页「已连接/未连接」统一账号工作台、全方式接入校验及 Kimi OAuth 自动续期），推出码伴桌宠 2.0（8 款 3D 粘土人 AI 拟人角色多动作剧场、点击弹出当前账号额度卡、工作/空闲双对话框随机发言与番茄专注伴侣），新增余量冲刺规划器、项目级算力账单、每日预算护栏、夜间免打扰、突发掉电告警、Claude Code 远程审批、白名单远程建任务、卡死看门狗中断、Cursor/Windsurf 观测与四端独立外观开关，修复 Codex 浮动 100% 误核销明日预告与 Kimi/Claude 标题冗余，并完成全链路性能减负（Mac 空闲 CPU 降低约 75%～87%）。[完整更新日志](CHANGELOG.md)
+**最近更新（码伴 4.8.1 · Bug 修复）**　紧急修复 Mac 端 `CodexUsageReader` 读取超长会话标题时触发 `sqlite3` 管道死锁导致额度长期停更的问题（改用原生只读 `SQLite3` C API + `O_NONBLOCK` 排空 + `45s` 看门狗自愈）；全量修复 iPad 工作台矮横屏/竖屏卡片压扁穿模、7 日战报弹窗全透明叠字、项目进度条隐形与底栏胶囊撑高，并将单窗口 Codex 重构为左右 Bento 三块结构、四模型「AI 额度」详情页重构为 `528px` 双栏等高齐平布局。[完整更新日志](CHANGELOG.md)
 
 ![手机续聊流程示意，虚构数据](docs/assets/v3.7.0-conversation.svg)
 
@@ -138,6 +138,15 @@ Mac 和 iPhone 均通过一个 **码伴** 入口添加小号／中号／大号�
 | <img src="docs/assets/v3.2.0-widget-small-plus.png" width="200" alt="小号组件，v3.2.0 原生离屏渲染、虚构数据"> | <img src="docs/assets/v3.2.0-widget-medium.png" width="320" alt="中号组件，v3.2.0 原生离屏渲染、虚构数据"> | <img src="docs/assets/v3.2.0-widget-large-pro.png" width="300" alt="大号组件额度、重置卡倒计时和余额，v3.2.0 原生离屏渲染、虚构数据"> |
 
 以上为本项目 SwiftUI 视图离屏渲染及虚构数据；v3.3.2 沿用这套组件布局，实际系统着色效果可能不同。Mac 组件显示近期任务用量，手机组件显示今日用量，采样口径不同；灵动岛每日统计另行展示。[添加方法、刷新与其他场景](docs/widgets.md)
+
+## 码伴 4.8.1 紧急修复与看板改进
+
+- **Mac 端额度刷新管道死锁根治**：`CodexUsageReader` 移除 `/usr/bin/sqlite3` 子进程与管道，改用系统原生只读 `SQLite3` C API（`1500ms` busy timeout + `substr(1, 240)` 截断），消除超长会话标题写满 `16KB` 缓冲导致的永久阻塞；同步加固 `AccountUsageReader` 非阻塞排空与 `AppDelegate.refresh()` `45s` 看门狗自愈。
+- **iPad 工作台排版修复与 Bento 重构**：补齐根级 `--accent` 并替换全部未定义 `var(--panel)` / `var(--border)`，修复战报弹窗透明叠字、项目进度条隐形与底栏胶囊撑高，为 `#cards` 增加横竖屏最小行高与四主标签页纵向滚动保护；单窗口 Codex 升级为左右 Bento 三块紧凑排布（大圆环 + 进度条 + 今日 Token + 近 7 日迷你微柱），四模型详情页实现双栏等高齐平。
+
+v4.8.1 · WebKit 真实 iPad 看板前端资源离屏渲染，全部数字与项目名为虚构演示数据。
+
+![v4.8.1 iPad 工作台总览页 Codex Bento 单窗口与 AI 额度双栏 528px 等高齐平实测渲染](docs/assets/v4.8.1-ipad-bento-overview-and-detail.png)
 
 ## 码伴 4.8 更新详情
 
