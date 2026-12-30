@@ -1,8 +1,8 @@
 # 所有版本下载
 
-当前正式版本 **码伴 4.8.1（v4.8.1）· Bug 修复正式版 · 第 42 次迭代**。紧急修复 Mac 客户端 `CodexUsageReader` 读取超长会话标题时触发 `sqlite3` 管道死锁导致额度长期停更的问题（改用系统原生只读 `SQLite3` C API + `O_NONBLOCK` 排空 + `45s` 看门狗自愈）；全量修复 iPad 工作台卡片压扁穿模、7 日战报弹窗全透明叠字、项目进度条隐形与底栏胶囊撑高问题，并重构单窗口 Codex Bento 紧凑版式与四模型「AI 额度」详情页双栏等高齐平布局（完整包含 4.8 五模型额度、8 款 3D AI 拟人桌宠剧场与全链路性能减负）。
+当前正式版本 **码伴 4.9（v4.9.0）· 小更新正式版 · 第 43 次迭代**。全面升级 Mac 灵动岛深度交互与 AI 工作流闭环：新增已绑定全模型 Bento 总览首屏（未绑定 AI 自动隐藏、水平双指轻扫切页与 `0.24s` 平滑插值）、图钉驻留（Pin）与三档防误触触发策略（含贴顶深推 `2.5pt`）、`42pt` 无焦点滑出事件微胶囊、原生 `SQLite3` 零切窗原地安全审批台（覆盖 Codex 与 Claude Code）、纯本机拖拽 AI 上下文投喂暂存架与快捷 Prompt 胶囊、顶岛 ⇄ 桌宠番茄专注同频，以及纯第一方「额度重置预告 2.0」（独立开放 `Codex / Antigravity / Claude` 三模型公开预告切换、近 90 天重置节律 4 宫格统计、直达 X 原帖与本机真实到账双核实）。
 
-[GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.8.1/CodeCompanion-v4.8.1-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) · `CodeCompanion-v4.8.1-universal.dmg`（16,240,667 字节，SHA-256 `107692e69e1075d4dfe4eb624531be03f7fb29182cc8ad19d9d84d5ac8615552`）
+[GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.9.0/CodeCompanion-v4.9.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) · `CodeCompanion-v4.9.0-universal.dmg`（16,655,633 字节，SHA-256 `62104032a08c8ef34d5b2fdb008c17c478c1559baeca553f23b2ca2eee69a8a2`）
 
 支持 Apple 芯片和 Intel Mac，主程序要求 macOS 13 或以上，桌面小组件要求 macOS 14 或以上。先核对文件大小和 SHA-256，退出旧版，打开 DMG，将「码伴」拖入「应用程序」，升级时替换旧版。本包使用个人开发签名，未经 Apple 公证。应用内安装要求通过公证检查，请手动安装本包。若首次启动被拦截，请确认下载来源与校验值后，在「系统设置 → 隐私与安全性」中选择「仍要打开」。
 
@@ -13,6 +13,10 @@
 重大升级才升第一位；常规功能与局部改进升第二位，Bug 修复升第三位；日志、介绍与配图等文档修改不升版本。历史有效版本不改号或下载内容。[查看版本规则](versioning.md)。
 
 文档补图不改动 v2.0.0 原始标签和源码 ZIP；最新图文请查看[当前更新日志](../CHANGELOG.md)。此前误发的文档快照已清理；本次正式 v3.0.0 对应码伴和 DeepSeek 产品更新，曾下载误发包的用户请重新下载。
+
+## 4.9.0 更新详情
+
+新增 Mac 灵动岛已绑定全模型 Bento 总览首屏（支持触控板水平双指轻扫切页与展开态 `0.24s` 平滑插值，收起态 `0 Hz`）、右上角一键图钉驻留（Pin · 零抢焦点常驻）与三档防误触展开策略（标准悬停 / 贴顶深推 `2.5pt` / 仅点击或 `⌃⌥M`）、`42pt` 无焦点滑出事件微胶囊（5 类 AI 边沿事件优先级抢占、原地合并与空闲 `0 Hz` 停表）；新增原生 `SQLite3` 零切窗原地安全审批台（严格校验 `0600` 权限、`8s` 心跳、`nonce` 与 SHA-256 参数指纹，岛内一键允许/拒绝 Codex 与 Claude Code 请求并与手机/手表实时互锁核销）；新增 100% 纯本机零上传「AI 上下文投喂暂存架」（拖拽文件/截图/文本触岛或喂给桌宠即存，支持批量拖出、一键复制 POSIX 安全转义路径/`@路径`/Markdown 上下文包、`0700` 临时截图物理清理与 `0600` 快捷 Prompt 胶囊）及顶岛 ⇄ 桌宠 ⇄ iPad 番茄专注同频；升级纯第一方「额度重置预告 2.0」（新增 Claude 官方 X 源重置/双倍扩容监测与 `/public/v1/claude-notices`、18h 波次去重近 90 天重置节律 4 宫格统计、左栏 `在 X 查看原帖 ↗` ⇄ 右栏本机到账核实双栏 Bento 卡）；修复未绑定 AI 服务在灵动岛个人额度栏占位与首次异步刷新未实时同步至 Bento 四宫格的问题，并将个人账号过滤与三模型公开重置预告解耦。详见[图文更新日志](../CHANGELOG.md)。
 
 ## 4.8.1 更新详情
 
@@ -64,6 +68,7 @@ AI 额度扩展至五模型（新增 Claude 本机 OAuth 与 `claude.ai` 网页�
 
 | 版本 | 更新类型 | 主要变化 | 安装包／源码 | 对应页面 |
 | --- | --- | --- | --- | --- |
+| **码伴 4.9（v4.9.0）** | 小更新正式版 | Mac 灵动岛已绑定全模型 Bento 总览首屏（隐藏未绑定 AI）、图钉驻留与三档防误触、`42pt` 无焦点事件微胶囊、原生 `SQLite3` 零切窗原地安全审批台、纯本机拖拽 AI 上下文投喂暂存架、顶岛⇄桌宠专注同频，以及纯第一方三模型（`Codex / Antigravity / Claude`）重置预告 2.0 与近 90 天节律 4 宫格统计。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.9.0/CodeCompanion-v4.9.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.9.0) |
 | **码伴 4.8.1（v4.8.1）** | Bug 修复正式版 | 紧急修复 Mac 端 `sqlite3` 管道死锁导致额度停更（改原生只读 `SQLite3` + `45s` 看门狗）、修复 iPad 端 CSS 变量缺失/卡片压扁穿模与战报弹窗全透明，重构单窗口 Codex Bento 紧凑版式与详情页双栏等高齐平。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.8.1/CodeCompanion-v4.8.1-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.8.1) |
 | **码伴 4.8（v4.8.0）** | 小更新正式版 | 五模型 AI 额度（新增 Claude）与已连接/未连接统一设置工作台、码伴桌宠 2.0（8 款 3D AI 拟人多动作剧场与点击查额度卡）、余量冲刺与项目算力账单、Claude Code 远程审批/白名单建任务/看门狗中断、四端独立外观与全链路性能减负（空闲 CPU 降 75%～87%）。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.8.0/CodeCompanion-v4.8.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.8.0) |
 | **码伴 4.7（v4.7.0）** | 小更新正式版 | iPad 六套皮肤可视化选择器与四端双向同步、双轮连续重置跨波次同屏预告、固定 `:8790` `.local` 双栈配对与主屏幕图标永久免重配对、Mac Kimi 后台轮询自愈与单模型缓存徽章。 | [GitHub 下载](https://github.com/keeencra/codex-quota-watch-plus/releases/download/v4.7.0/CodeCompanion-v4.7.0-universal.dmg) · [夸克网盘](https://pan.quark.cn/s/0ecb55591729) | [Release](https://github.com/keeencra/codex-quota-watch-plus/releases/tag/v4.7.0) |
